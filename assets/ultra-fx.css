@@ -779,6 +779,28 @@ body.webgl-active::before {
     .bento-grid.is-filtered .bento-card[data-project-cat]:not([data-project-cat="always"]) {
         grid-column: span 6;
     }
+    .bento-grid.is-filtered .bento-card[data-project-cat].is-filter-solo:not([data-project-cat="always"]) {
+        grid-column: span 12;
+    }
+}
+
+.bento-card .card-footer {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.bento-card .card-link,
+.card-meta-link {
+    white-space: nowrap;
+}
+
+.card-meta-link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.card-meta-link:hover {
+    color: var(--cyan);
 }
 
 .card-metrics-strip {
