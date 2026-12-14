@@ -35,7 +35,6 @@ html, body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-sans);
-    touch-action: none;
     overscroll-behavior: contain;
 }
 
@@ -50,11 +49,12 @@ body {
     width: 100%;
     max-width: 480px;
     height: 100%;
+    height: 100dvh;
     max-height: 900px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(10px, 3vh, 20px) 16px;
+    padding: max(clamp(10px, 3vh, 20px), env(safe-area-inset-top)) 16px max(clamp(10px, 3vh, 20px), env(safe-area-inset-bottom)) 16px;
     position: relative;
 }
 
@@ -62,19 +62,24 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border-dim);
 }
 
 .brand-title {
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: clamp(0.86rem, 3.6vw, 1.05rem);
     font-weight: 700;
     color: var(--cyan);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .brand-dot {
     width: 8px;
@@ -82,12 +87,14 @@ body {
     background: var(--cyan);
     border-radius: 50%;
     box-shadow: 0 0 10px var(--cyan);
+    flex-shrink: 0;
 }
 
 .hud-ctrls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .btn-icon {
@@ -160,6 +167,7 @@ body {
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 240, 255, 0.12);
     touch-action: none;
     background: #090e1c;
+    outline: none;
 }
 
 /* 底部操作与加速栏 */
@@ -197,6 +205,18 @@ body {
 }
 .btn-speed:active {
     transform: scale(0.96);
+}
+.btn-speed.speed-2x {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: var(--amber);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+}
+.btn-speed.speed-3x {
+    background: rgba(168, 85, 247, 0.2);
+    border-color: rgba(168, 85, 247, 0.65);
+    color: #d8b4fe;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
 }
 
 .combo-banner {
@@ -292,8 +312,10 @@ body {
 /* 玩法说明弹窗样式 */
 .modal-content.help-box {
     max-width: 400px;
-    max-height: 84vh;
+    max-height: 84dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     text-align: left;
     padding: 24px 20px;
 }

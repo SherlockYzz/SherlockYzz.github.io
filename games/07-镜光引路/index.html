@@ -15,17 +15,18 @@
                 <span>LASER OPTICS</span>
             </div>
             <div class="hud-ctrls">
+                <button id="btn-hint" class="btn-icon" title="光学提示 (H)">💡</button>
                 <button id="btn-restart" class="btn-icon" title="重置本关 (R)">🔄</button>
-                <button id="btn-mute" class="btn-icon" title="静音切换">🔊</button>
+                <button id="btn-mute" class="btn-icon" title="静音切换 (M)">🔊</button>
                 <button id="btn-help" class="btn-icon" title="玩法说明 (?)">❓</button>
             </div>
         </header>
 
         <!-- 关卡与目标状态板 -->
         <section class="score-board">
-            <div class="score-item">
-                <div class="score-label">LEVEL</div>
-                <div id="level-label-val" class="score-value level">1/10</div>
+            <div class="score-item clickable" id="btn-level-select" role="button" tabindex="0" title="点击打开 16 关速选面板">
+                <div class="score-label">LEVEL <span class="level-caret">▾</span></div>
+                <div id="level-label-val" class="score-value level">1/16</div>
             </div>
             <div class="score-item">
                 <div class="score-label">CRYSTALS LIT</div>
@@ -52,10 +53,33 @@
         <div id="victory-modal" class="modal-overlay">
             <div class="modal-content">
                 <h2 class="modal-title">CIRCUIT RESONATED!</h2>
-                <p id="victory-level-text" class="modal-desc">
+                <div id="victory-level-text" class="modal-desc">
                     全阵列光学回路完美贯通！
-                </p>
+                </div>
                 <button id="btn-next-modal" class="btn-primary">进入下一关 (NEXT LEVEL)</button>
+            </div>
+        </div>
+
+        <!-- 暂停弹窗 -->
+        <div id="pause-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">GAME PAUSED</h2>
+                <p class="modal-desc">
+                    光路凝固，晶核静止。
+                </p>
+                <button id="btn-resume" class="btn-primary">继续探索 (RESUME)</button>
+            </div>
+        </div>
+
+        <!-- 关卡速选弹窗 -->
+        <div id="level-select-modal" class="modal-overlay">
+            <div class="modal-content level-box">
+                <h2 class="modal-title">✦ 关卡速选 (16 关)</h2>
+                <p id="level-select-summary" class="modal-desc" style="margin-top: -8px;">
+                    点击任意关卡即刻跃迁，绿色 ✓ 表示已通关。
+                </p>
+                <div id="level-grid" class="level-grid"></div>
+                <button id="btn-close-levels" class="btn-primary">返回当前光阵</button>
             </div>
         </div>
 
@@ -65,23 +89,25 @@
                 <h2 class="modal-title" style="text-align: center;">🔦 镜光引路 · 玩法说明</h2>
                 <div class="help-section">
                     <div class="help-section-title">🎯 核心目标</div>
-                    <div class="help-text">灵感源自《鸣潮》声索回路与《原神》导光之印解谜。通过旋转场上的反光镜片，引导高能激光束精准穿透并点亮全部能量晶核！</div>
+                    <div class="help-text">共 <strong>16 关</strong>严格数学唯一解光学谜题！灵感源自《鸣潮》声索回路与《原神》导光之印，通过旋转场上的反光镜片，引导高能激光束精准穿透并点亮全部能量晶核！</div>
                 </div>
                 <div class="help-section">
                     <div class="help-section-title">⚡ 光学元件法则</div>
                     <ul class="help-list">
-                        <li><strong>发射器 (Emitter)：</strong> 持续向指定方向发射贯穿全场的极光束。</li>
+                        <li><strong>发射器 (Emitter)：</strong> 持续向指定方向发射贯穿全场的极光束（高阶关卡支持双发射器共振）。</li>
                         <li><strong>反射镜 (Mirror)：</strong> 点击可切换 45° 偏转方向（<span class="help-key">/</span> 与 <span class="help-key">\</span>），实现激光 90° 直角折射。</li>
-                        <li><strong>分光棱镜 (Splitter)：</strong> 紫色菱形水晶，光线照射时既保持直行穿透，又垂直分流出一道新光束。</li>
-                        <li><strong>能量晶核 (Target)：</strong> 目标靶标，必须被激光照射充能。当全场所有晶核全部被点亮时通关。</li>
+                        <li><strong>分光棱镜 (Splitter)：</strong> 紫色菱形水晶，光线照射时既保持直行穿透，又逆时针 90° 分流出一道新光束。</li>
+                        <li><strong>能量晶核 (Target)：</strong> 目标靶标，被激光充能瞬间将激发粒子环与共振震感；全部点亮即可通关。</li>
                         <li><strong>阻隔黑石 (Wall)：</strong> 吸收并阻断任何穿过的激光束。</li>
                     </ul>
                 </div>
                 <div class="help-section">
-                    <div class="help-section-title">🕹️ 操作指南</div>
+                    <div class="help-section-title">🕹️ 操作与辅助</div>
                     <ul class="help-list">
                         <li><strong>旋转镜面：</strong> 鼠标点击或触摸反射镜立即触发 90° 旋转。</li>
-                        <li><strong>快捷键：</strong> 按 <span class="help-key">R</span> 重置本关，按 <span class="help-key">◀</span> <span class="help-key">▶</span> 自由切关，按 <span class="help-key">?</span> 调出本指南。</li>
+                        <li><strong>光学提示：</strong> 点击顶栏 <strong>💡</strong> 按钮或按 <span class="help-key">H</span>，高亮闪烁一枚尚未对齐的反射镜。</li>
+                        <li><strong>关卡速选：</strong> 点击顶部 <strong>LEVEL ▾</strong> 卡片可随时打开 16 关总览并快速跳转。</li>
+                        <li><strong>快捷键：</strong> 按 <span class="help-key">H</span> 提示，按 <span class="help-key">R</span> 重置本关，按 <span class="help-key">◀</span> <span class="help-key">▶</span> 自由切关，按 <span class="help-key">M</span> 静音，按 <span class="help-key">?</span> 调出本指南。</li>
                     </ul>
                 </div>
                 <button id="btn-close-help" class="btn-primary" style="margin-top: 10px;">我知道了，开始引路！</button>

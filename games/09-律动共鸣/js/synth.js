@@ -1,11 +1,11 @@
 /**
  * 🎹 SynthEngine - 09-律动共鸣 真实名曲原声与打击反馈引擎
  * 严正声明：背景音乐 100% 播放用户真实 MP3 原声音轨，绝无任何程序化合成 BGM 杂音！
- * 
+ *
  * 架构设计规范：
  * 1. 背景音乐：采用纯原生 HTML5 Audio 独立通道（直接输出至系统声卡硬件，严禁调用 createMediaElementSource 劫持，
  *    彻底根除 Chromium/Edge 在 local file:/// 协议下因 CORS 静音的经典漏洞）。
- * 2. 按键反馈：Web Audio API 仅用于按键 (D/F/J/K) 敲击时的极低延迟清脆晶体音效 (PERFECT/GREAT/MISS/FULL COMBO)。
+ * 2. 按键反馈：Web Audio API 仅用于按键 (D/F/J/K) 敲击时的极低延迟清脆晶体音效 (PERFECT/GREAT/MISS/MILESTONE/FULL COMBO)。
  * 3. 动态光柱：基于乐曲实时时间戳与 BPM 智能脉冲算法生成霓虹频域律动，绝不干扰音频硬件。
  */
 (function(window) {
@@ -22,32 +22,54 @@
 
             // 优先复用 DOM 中的 Audio 标签，确保生命周期与视图层绑定且不被垃圾回收
             this.audioEl = document.getElementById('bgm-player') || new Audio();
-            this.audioEl.preload = "auto";
+            this.audioEl.preload = 'auto';
             this.audioEl.volume = 1.0;
             this.audioEl.muted = false;
 
-            this._initContext();
             this._bindAudioEvents();
+            this._bindUnlock();
         }
 
         _initContext() {
+            if (this.ctx) return this.ctx;
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) {
                 try {
                     this.ctx = new AudioCtx();
                 } catch (e) {
-                    console.warn('[EchoBeats Synth] AudioContext 初始化提示:', e);
+                    return null;
                 }
             }
+            return this.ctx;
+        }
+
+        _bindUnlock() {
+            const detach = () => {
+                ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                    window.removeEventListener(evt, unlock);
+                });
+            };
+            const unlock = () => {
+                if (this.muted) return;
+                const ctx = this._initContext();
+                if (!ctx) return;
+                if (ctx.state === 'running') {
+                    detach();
+                } else {
+                    ctx.resume().then(() => detach()).catch(() => {});
+                }
+            };
+            ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, unlock, { passive: true });
+            });
         }
 
         _bindAudioEvents() {
             this.audioEl.addEventListener('play', () => {
                 this.isMusicPlaying = true;
-                if (this.ctx && this.ctx.state === 'suspended') {
+                if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
                     this.ctx.resume().catch(() => {});
                 }
-                console.log('[EchoBeats Synth] 真实名曲原声开始播放:', this.audioEl.src);
             });
 
             this.audioEl.addEventListener('playing', () => {
@@ -62,8 +84,8 @@
                 this.isMusicPlaying = false;
             });
 
-            this.audioEl.addEventListener('error', (e) => {
-                console.error('[EchoBeats Synth] 真实音频加载异常:', this.audioEl.src, e);
+            this.audioEl.addEventListener('error', () => {
+                this.isMusicPlaying = false;
             });
         }
 
@@ -74,9 +96,9 @@
             }
             if (this.ctx) {
                 if (this.muted) {
-                    try { this.ctx.suspend(); } catch(e) {}
+                    try { this.ctx.suspend().catch(() => {}); } catch (e) {}
                 } else {
-                    try { this.ctx.resume(); } catch(e) {}
+                    try { this.ctx.resume().catch(() => {}); } catch (e) {}
                 }
             }
             return this.muted;
@@ -86,23 +108,15 @@
             return this.setMuted(!this.muted);
         }
 
-        /**
-         * 播放主人真实 MP3 原声歌曲
-         * @param {string} src 歌曲路径 (如 "audio/song_01_paper_plane.mp3")
-         * @param {number} bpm 歌曲节拍速度
-         * @param {function} onEnded 播放结束回调
-         */
-        playMusic(src, bpm = 120, onEnded = null) {
+        playMusic(src, bpm = 120, onEnded = null, onStarted = null) {
             this.bpm = bpm;
-            if (this.ctx && this.ctx.state === 'suspended') {
+            if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
                 this.ctx.resume().catch(() => {});
             }
 
-            // 确保音量为 100%
             this.audioEl.volume = 1.0;
             this.audioEl.muted = this.muted;
 
-            // 检查曲目路径是否改变
             const isDifferent = !this.audioEl.src || !this.audioEl.src.endsWith(src);
             if (isDifferent) {
                 this.audioEl.src = src;
@@ -112,18 +126,16 @@
 
             try {
                 this.audioEl.currentTime = 0;
-            } catch (err) {
-                // 部分环境未就绪时容错
-            }
+            } catch (err) {}
 
             const promise = this.audioEl.play();
             if (promise !== undefined) {
                 promise.then(() => {
                     this.isMusicPlaying = true;
-                    console.log('[EchoBeats Synth] 原声起播成功:', src);
-                }).catch(err => {
-                    console.warn('[EchoBeats Synth] play() 待用户交互解锁:', err);
+                    if (typeof onStarted === 'function') onStarted();
+                }).catch(() => {
                     this.isMusicPlaying = false;
+                    if (typeof onStarted === 'function') onStarted();
                 });
             }
 
@@ -142,11 +154,17 @@
 
         resumeMusic() {
             if (this.audioEl && this.audioEl.paused && this.audioEl.src) {
-                if (this.ctx && this.ctx.state === 'suspended') {
+                if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
                     this.ctx.resume().catch(() => {});
                 }
-                this.audioEl.play().catch(() => {});
-                this.isMusicPlaying = true;
+                const p = this.audioEl.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        this.isMusicPlaying = true;
+                    }).catch(() => {
+                        this.isMusicPlaying = false;
+                    });
+                }
             }
         }
 
@@ -161,15 +179,12 @@
         }
 
         getMusicTimeMs() {
-            if (this.audioEl && this.isMusicPlaying && !isNaN(this.audioEl.currentTime)) {
+            if (this.audioEl && !this.audioEl.paused && this.isMusicPlaying && !isNaN(this.audioEl.currentTime)) {
                 return this.audioEl.currentTime * 1000;
             }
             return null;
         }
 
-        /**
-         * 实时音频频域频谱 (基于真实乐曲播放时间戳与 BPM 自适应动态律动)
-         */
         getAudioSpectrum() {
             if (this.isMusicPlaying && !this.muted) {
                 const nowSec = (this.audioEl && !isNaN(this.audioEl.currentTime) && this.audioEl.currentTime > 0)
@@ -189,84 +204,113 @@
             return null;
         }
 
-        // 测试套件向下兼容空实现
         startBGM() {}
         stopBGM() {}
 
-        // 玩家按键敲击反馈音 (仅在按键击中时发出一声清脆的高频晶体音，不影响背景歌曲)
-        playHit(isPerfect = true, lane = 0) {
+        // 玩家按键敲击反馈音（清脆晶体音 + 高连击柔和八度泛音）
+        playHit(isPerfect = true, lane = 0, combo = 0) {
             if (this.muted) return;
-            if (!this.ctx) this._initContext();
-            if (!this.ctx) return;
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
+            const ctx = this._initContext();
+            if (!ctx) return;
+            if (ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+                return;
             }
 
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-
+            const now = ctx.currentTime;
             const freqs = [523.25, 659.25, 783.99, 1046.50];
-            const freq = freqs[lane % freqs.length] * (isPerfect ? 1.0 : 0.95);
+            const freq = freqs[lane % freqs.length] * (isPerfect ? 1.0 : 0.94);
 
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, now);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.05, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.04, now + 0.075);
 
-            gain.gain.setValueAtTime(isPerfect ? 0.35 : 0.2, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            gain.gain.setValueAtTime(isPerfect ? 0.28 : 0.17, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
 
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.11);
+            osc.stop(now + 0.1);
+
+            if (isPerfect && combo >= 20) {
+                const shimmer = ctx.createOscillator();
+                const sGain = ctx.createGain();
+                shimmer.type = 'sine';
+                shimmer.frequency.setValueAtTime(freq * 2, now);
+                sGain.gain.setValueAtTime(0.06, now);
+                sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                shimmer.connect(sGain);
+                sGain.connect(ctx.destination);
+                shimmer.start(now);
+                shimmer.stop(now + 0.09);
+            }
+        }
+
+        playMilestone(combo = 20) {
+            if (this.muted) return;
+            const ctx = this._initContext();
+            if (!ctx || ctx.state === 'suspended') return;
+            const now = ctx.currentTime;
+            const notes = combo >= 100
+                ? [523.25, 659.25, 783.99, 1046.5, 1318.51]
+                : (combo >= 50 ? [587.33, 739.99, 880, 1174.66] : [523.25, 659.25, 783.99]);
+            notes.forEach((f, idx) => {
+                const t = now + idx * 0.04;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, t);
+                gain.gain.setValueAtTime(0.14, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + 0.26);
+            });
         }
 
         playMiss() {
             if (this.muted) return;
-            if (!this.ctx) this._initContext();
-            if (!this.ctx) return;
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
-            }
+            const ctx = this._initContext();
+            if (!ctx || ctx.state === 'suspended') return;
 
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(120, now);
-            osc.frequency.exponentialRampToValueAtTime(70, now + 0.08);
+            osc.frequency.setValueAtTime(125, now);
+            osc.frequency.exponentialRampToValueAtTime(68, now + 0.085);
 
-            gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.09);
+            osc.stop(now + 0.095);
         }
 
         playFullCombo() {
             if (this.muted) return;
-            if (!this.ctx) this._initContext();
-            if (!this.ctx) return;
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
-            }
+            const ctx = this._initContext();
+            if (!ctx || ctx.state === 'suspended') return;
 
-            const now = this.ctx.currentTime;
+            const now = ctx.currentTime;
             [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(f, now + idx * 0.08);
-                gain.gain.setValueAtTime(0.28, now + idx * 0.08);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+                osc.frequency.setValueAtTime(f, now + idx * 0.075);
+                gain.gain.setValueAtTime(0.24, now + idx * 0.075);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.35);
 
                 osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now + idx * 0.08);
-                osc.stop(now + idx * 0.08 + 0.38);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.075);
+                osc.stop(now + idx * 0.075 + 0.38);
             });
         }
     }

@@ -35,7 +35,7 @@
 
         <!-- 弹球画布主区域 -->
         <main class="board-container">
-            <canvas id="ball-canvas"></canvas>
+            <canvas id="ball-canvas" tabindex="0"></canvas>
             <div id="combo-banner" class="combo-banner">🔥 STRIKE</div>
         </main>
 
@@ -46,7 +46,7 @@
             </div>
             <div style="display:flex; gap:8px;">
                 <button id="btn-recall" class="btn-speed" style="display:none; color:var(--rose); border-color:rgba(244,63,94,0.4); background:rgba(244,63,94,0.15);" title="一键收回所有弹珠">⚡ 召回</button>
-                <button id="btn-speed" class="btn-speed">1x ⏩</button>
+                <button id="btn-speed" class="btn-speed" title="循环切换 1x / 2x / 3x 速度">1x ⏩</button>
             </div>
         </footer>
 
@@ -87,7 +87,16 @@
                         <li><b>耐久削减</b>：砖块上的数字代表剩余耐久，每被弹珠击中 1 次数字减 1。</li>
                         <li><b>步进推进</b>：每回合所有弹珠收回后，全场砖块整体向下逼近 1 行。</li>
                         <li><b>强化收集</b>：拾取绿色的 <b>+1 环</b> 可永久增加弹珠发射总数！</li>
-                        <li><b>败北底线</b>：任何带有耐久的砖块触碰到底部防守红线，游戏宣告失败。</li>
+                        <li><b>红警防线</b>：砖块逼近底部最后 2 行时防线将发出红色脉冲预警，触碰底线则游戏结束。</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">✨ 特殊功能砖块</div>
+                    <ul class="help-list">
+                        <li><b>💥 爆破砖 (Bomb)</b>：橙红脉冲外观，击碎后引爆 3×3 冲击波，对周围砖块造成高额范围伤害并可触发连锁爆破！</li>
+                        <li><b>⚡ 激光砖 (Laser H/V)</b>：霓虹射线核心，弹珠穿过即向整行（↔）或整列（↕）发射激光削减耐久（不消耗弹珠，触发后回合结束清除）。</li>
+                        <li><b>⭐ 棱镜加分砖</b>：流光星芒砖块，击碎瞬间爆发虹彩火花并奖励巨额额外加分！</li>
                     </ul>
                 </div>
 
@@ -95,7 +104,7 @@
                     <div class="help-section-title">🎮 触控与瞄准操作</div>
                     <ul class="help-list">
                         <li><b>双模瞄准</b>：支持两种直觉手势 —— 既可<b>直接按住指向目标</b>（直瞄激光线），也可<b>向下拉动蓄力</b>（弹弓反向射击）；带有实时墙壁反射预判线。</li>
-                        <li><b>回合加速与召回</b>：点击右下角 <span class="help-key">1x ⏩ / 2x ⏩</span> 双倍加速；若弹珠弹跳过久，点击 <span class="help-key">⚡ 召回</span> 可一键收回全场弹珠立刻结算！</li>
+                        <li><b>三档极速与召回</b>：点击右下角 <span class="help-key">1x ⏩ / 2x ⏩ / 3x ⚡</span> 循环切换三档倍速；弹跳过久可点 <span class="help-key">⚡ 召回</span> 一键回收立刻结算！</li>
                     </ul>
                 </div>
 

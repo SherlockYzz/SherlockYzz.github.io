@@ -21,11 +21,15 @@
             </div>
         </header>
 
-        <!-- 积分显示板 -->
+        <!-- 积分与连击显示板 -->
         <section class="score-board">
             <div class="score-item">
                 <div class="score-label">SCORE</div>
                 <div id="score-val" class="score-value">0</div>
+            </div>
+            <div class="score-item combo-item" id="combo-hud">
+                <div class="score-label">COMBO</div>
+                <div id="combo-val" class="score-value combo">x0</div>
             </div>
             <div class="score-item">
                 <div class="score-label">BEST</div>
@@ -38,6 +42,24 @@
             <canvas id="hex-canvas"></canvas>
             <div id="combo-banner" class="combo-banner">🔥 HEX BLAST</div>
         </main>
+
+        <!-- 策略技能胶囊条 -->
+        <section class="skill-bar" aria-label="策略技能">
+            <button id="btn-undo" class="skill-btn skill-undo" title="撤销上一步落子 (快捷键 Z)">
+                <span class="skill-icon">↩</span>
+                <span class="skill-label">撤销</span>
+                <span class="skill-key">Z</span>
+                <span id="undo-count" class="skill-badge">2/3</span>
+                <span class="skill-charge-track"><span id="skill-charge-fill-undo" class="skill-charge-fill"></span></span>
+            </button>
+            <button id="btn-reroll" class="skill-btn skill-reroll" title="重抽未使用手牌 (快捷键 X)">
+                <span class="skill-icon">🔀</span>
+                <span class="skill-label">换牌</span>
+                <span class="skill-key">X</span>
+                <span id="reroll-count" class="skill-badge">2/3</span>
+                <span class="skill-charge-track"><span id="skill-charge-fill-reroll" class="skill-charge-fill"></span></span>
+            </button>
+        </section>
 
         <!-- 底部候选手牌区 -->
         <footer class="dock-container">
@@ -88,9 +110,20 @@
                 </div>
 
                 <div class="help-section">
+                    <div class="help-section-title">⚡ 策略技能与连击倍率</div>
+                    <ul class="help-list">
+                        <li><b>↩ 撤销</b>（快捷键 <span class="help-key">Z</span>）：回溯上一次落子前的蜂巢、分数与手牌。</li>
+                        <li><b>🔀 换牌</b>（快捷键 <span class="help-key">X</span>）：重抽当前未使用的候选手牌，自带保底可落位算法化解绝境！</li>
+                        <li><b>充能机制</b>：每局初始各 <b>2 次</b>，累计得分每满 <b>600 分</b>双技能自动充能 <b>+1</b>（上限 3 次）。</li>
+                        <li><b>连击 COMBO</b>：连续多手触发消除将叠加 <b>COMBO 倍率</b>，单次消除得分翻倍暴涨！</li>
+                        <li><b>轴线预判高光</b>：拖拽手牌到能凑满轴线的位置时，整条待消除轴线会提前亮起霓虹高光。</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
                     <div class="help-section-title">🎮 触控与鼠标操作</div>
                     <ul class="help-list">
-                        <li><b>电脑端</b>：按住鼠标左键拖动候选方块，蜂巢高亮虚影吸附对齐。</li>
+                        <li><b>电脑端</b>：按住鼠标左键拖动候选方块吸附对齐；<span class="help-key">Z</span> 撤销，<span class="help-key">X</span> 换牌，<span class="help-key">P</span> 暂停，<span class="help-key">M</span> 静音。</li>
                         <li><b>手机/平板</b>：手指触控拖拽，自带 70px 抬升视野，不挡格子。</li>
                     </ul>
                 </div>

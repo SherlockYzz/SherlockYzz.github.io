@@ -12,7 +12,11 @@
         <header class="hud-header">
             <div class="brand-title">
                 <span class="brand-dot"></span>
-                <span>LAHAIRO 02 · 下落重力版</span>
+                <span>LAHAIRO 02</span>
+            </div>
+            <div class="mode-switch" role="group" aria-label="游戏模式切换">
+                <button id="btn-mode-standard" class="mode-btn active" data-mode="standard" title="标准模式：起始 Lv.1，积分 1.0x">标准</button>
+                <button id="btn-mode-turbo" class="mode-btn" data-mode="turbo" title="极速模式：起始 Lv.5，积分 1.5x">⚡极速</button>
             </div>
             <div class="hud-ctrls">
                 <button id="btn-help" class="btn-icon" title="玩法说明">❓</button>
@@ -30,12 +34,16 @@
                     <canvas id="hold-canvas" class="panel-canvas"></canvas>
                 </div>
                 <div class="panel-box">
-                    <div class="panel-title">SCORE</div>
+                    <div class="panel-title">SCORE <span id="score-mult-tag" class="mult-tag">1.5x</span></div>
                     <div id="score-val" class="panel-stat-val score">0</div>
                 </div>
                 <div class="panel-box">
                     <div class="panel-title">BEST</div>
                     <div id="high-score-val" class="panel-stat-val best">0</div>
+                </div>
+                <div id="combo-panel" class="panel-box combo-panel">
+                    <div class="panel-title">COMBO</div>
+                    <div id="combo-val" class="panel-stat-val combo">0</div>
                 </div>
             </aside>
 
@@ -45,11 +53,17 @@
                 <div id="combo-banner" class="combo-banner">🔥 COMBO x2</div>
             </section>
 
-            <!-- 右侧面板：NEXT + 等级 -->
+            <!-- 右侧面板：NEXT 3联队列 + 等级 -->
             <aside class="side-panel">
-                <div class="panel-box">
-                    <div class="panel-title">NEXT</div>
-                    <canvas id="next-canvas" class="panel-canvas"></canvas>
+                <div class="panel-box next-queue-box">
+                    <div class="panel-title">NEXT ×3</div>
+                    <div class="next-slot-main">
+                        <canvas id="next-canvas" class="panel-canvas"></canvas>
+                    </div>
+                    <div class="next-sub-list">
+                        <canvas id="next-canvas-1" class="panel-canvas-sub"></canvas>
+                        <canvas id="next-canvas-2" class="panel-canvas-sub"></canvas>
+                    </div>
                 </div>
                 <div class="panel-box">
                     <div class="panel-title">LEVEL</div>
@@ -141,7 +155,10 @@
                         <li><b>左右水平镜像</b>：按 <span class="help-key">Q / F</span> 键进行左右方位对调翻转。</li>
                         <li><b>上下垂直翻转</b>：按 <span class="help-key">E / V</span> 键进行上下翻转，可倒转卡进复杂缝隙。</li>
                         <li><b>暂存 Hold</b>：按 <span class="help-key">C / Shift</span> 键可将当前块存入备用仓换牌（每回合限一次）。</li>
-                        <li><b>虚影预览 (Ghost)</b>：井底实时投射半透明虚影，提前知晓精准落点。</li>
+                        <li><b>3 联队列预览</b>：右侧 <b>NEXT ×3</b> 提前展示接下来 3 块方块，便于长线规划布局。</li>
+                        <li><b>标准 / 极速双模式</b>：顶部一键切换；极速模式起始 <b>Lv.5</b>，所有得分享 <b>1.5x 倍率</b>加成！</li>
+                        <li><b>连击与 4 行全清</b>：连续消行叠加 <b>COMBO</b> 额外加分；一次消除 4 行触发 <b>LAHAIRO CLEAR!</b> 巨额奖励。</li>
+                        <li><b>虚影预览 (Ghost)</b>：井底实时投射半透明虚影，瞬降自带霓虹残影与火花冲击。</li>
                     </ul>
                 </div>
 
@@ -152,7 +169,7 @@
                             <br>• 平移：<span class="help-key">A / ←</span> 左移，<span class="help-key">D / →</span> 右移
                             <br>• 下落：<span class="help-key">S / ↓</span> 慢降，<span class="help-key">Space</span> 瞬降锁定
                             <br>• 姿态：<span class="help-key">W / ↑</span> 旋转，<span class="help-key">Q / F</span> 左右翻转，<span class="help-key">E / V</span> 上下翻转
-                            <br>• 暂存：<span class="help-key">C / Shift</span>
+                            <br>• 暂存与系统：<span class="help-key">C / Shift</span> 暂存，<span class="help-key">P</span> 暂停，<span class="help-key">M</span> 静音
                         </li>
                         <li><b>手机/平板触控</b>：
                             <br>直接点击底部虚拟手柄对应的【左移】【右移】【慢降】【瞬降】【旋转】【左右翻转】【上下翻转】【暂存】即可。

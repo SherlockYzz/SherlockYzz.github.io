@@ -10,8 +10,9 @@
             this.ctx = null;
             this.isUnlocked = false;
             this.muted = false;
-            this.maxVoices = 8;
+            this.maxVoices = 12;
             this.activeVoices = [];
+            this._lastTickAt = 0;
 
             // 音乐音阶频率表 (Do Re Mi Fa Sol La Si)
             this.CHORD_SCALE = [
@@ -41,20 +42,30 @@
                     this.ctx = new AudioCtx();
                 }
             }
-            if (this.ctx && this.ctx.state === 'suspended') {
+            if (this.ctx && this.ctx.state === 'suspended' && !this.muted) {
                 this.ctx.resume().catch(() => {});
             }
             return this.ctx;
         }
 
         _bindUnlock() {
+            const detach = () => {
+                ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                    window.removeEventListener(evt, unlockHandler);
+                });
+            };
             const unlockHandler = () => {
+                if (this.muted) return;
                 const ctx = this._getOrCreateContext();
-                if (ctx && ctx.state === 'running') {
+                if (!ctx) return;
+                if (ctx.state === 'running') {
                     this.isUnlocked = true;
-                    ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
-                        window.removeEventListener(evt, unlockHandler);
-                    });
+                    detach();
+                } else {
+                    ctx.resume().then(() => {
+                        this.isUnlocked = true;
+                        detach();
+                    }).catch(() => {});
                 }
             };
             ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
@@ -99,7 +110,89 @@
         }
 
         /**
-         * 方块吸附与放置音 (柔和低频水滴/落子)
+         * 拿起候选手牌时的清脆晶核点击音
+         */
+        playPickup() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.055);
+
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.065);
+            osc.onended = () => { voice.active = false; };
+        }
+
+        /**
+         * 拖拽吸附网格微震动提示音（带防抖限流；预判消除时升高八度闪光）
+         */
+        playSnapTick(willClear = false) {
+            if (this.muted) return;
+            const nowMs = performance.now();
+            if (nowMs - this._lastTickAt < 45) return;
+            this._lastTickAt = nowMs;
+
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(willClear ? 880 : 520, now);
+            osc.frequency.exponentialRampToValueAtTime(willClear ? 1174.66 : 440, now + 0.032);
+
+            gain.gain.setValueAtTime(willClear ? 0.065 : 0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.04);
+            osc.onended = () => { voice.active = false; };
+        }
+
+        /**
+         * 无效落位弹回提示音
+         */
+        playReject() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
+
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.09);
+            osc.onended = () => { voice.active = false; };
+        }
+
+        /**
+         * 方块吸附与放置音 (温润低频共鸣 + 清脆晶格咔哒声)
          */
         playPlace() {
             if (this.muted) return;
@@ -107,23 +200,37 @@
             if (!ctx) return;
 
             const now = ctx.currentTime;
+            // 低频柔和落子
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(320, now);
-            osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.085);
 
             gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
             osc.connect(gain);
             gain.connect(ctx.destination);
-
             const voice = this._acquireVoice(osc);
             osc.start(now);
-            osc.stop(now + 0.09);
+            osc.stop(now + 0.095);
             osc.onended = () => { voice.active = false; };
+
+            // 晶格高音泛音点缀
+            const clickOsc = ctx.createOscillator();
+            const clickGain = ctx.createGain();
+            clickOsc.type = 'triangle';
+            clickOsc.frequency.setValueAtTime(780, now);
+            clickOsc.frequency.exponentialRampToValueAtTime(520, now + 0.035);
+            clickGain.gain.setValueAtTime(0.07, now);
+            clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            clickOsc.connect(clickGain);
+            clickGain.connect(ctx.destination);
+            const v2 = this._acquireVoice(clickOsc);
+            clickOsc.start(now);
+            clickOsc.stop(now + 0.045);
+            clickOsc.onended = () => { v2.active = false; };
         }
 
         /**
@@ -210,6 +317,84 @@
                 const voice = this._acquireVoice(osc);
                 osc.start(t);
                 osc.stop(t + 0.28);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 撤销时光倒流音效 (轻盈下滑再回弹)
+         */
+        playUndo() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [523.25, 392.00, 329.63].forEach((freq, idx) => {
+                const t = now + idx * 0.045;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.14, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.13);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 量子换牌洗牌音效 (上行脉冲琶音)
+         */
+        playReroll() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [330, 440, 587.33, 783.99].forEach((freq, idx) => {
+                const t = now + idx * 0.038;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.13, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.12);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 技能充能提示音
+         */
+        playCharge() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [523.25, 659.25, 1046.50].forEach((freq, idx) => {
+                const t = now + idx * 0.05;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.17);
                 osc.onended = () => { voice.active = false; };
             });
         }

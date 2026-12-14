@@ -10,8 +10,9 @@
             this.ctx = null;
             this.isUnlocked = false;
             this.muted = false;
-            this.maxVoices = 8;
+            this.maxVoices = 12;
             this.activeVoices = [];
+            this._lastTickAt = 0;
 
             this.CHORD_SCALE = [
                 261.63, 293.66, 329.63, 349.23, 392.00, 
@@ -33,46 +34,31 @@
             return this.ctx;
         }
 
-        /**
-         * 终极手势解锁 (覆盖捕获阶段 + 播放极短静音缓冲，突破移动端 iOS / Android Web Audio 策略限制)
-         */
-        unlock() {
-            if (this.muted) return;
-            const ctx = this._getOrCreateContext();
-            if (!ctx) return;
-
-            try {
-                const buffer = ctx.createBuffer(1, 1, 22050);
-                const source = ctx.createBufferSource();
-                source.buffer = buffer;
-                source.connect(ctx.destination);
-                source.start(0);
-            } catch(e) {}
-
-            if (ctx.state === 'suspended') {
-                ctx.resume().then(() => {
-                    this.isUnlocked = true;
-                }).catch(() => {});
-            } else {
-                this.isUnlocked = true;
-            }
-        }
-
         _bindUnlock() {
-            const unlockHandler = () => {
-                this.unlock();
+            const detach = () => {
+                ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                    window.removeEventListener(evt, unlockHandler);
+                });
             };
-            // 关键：在 capture 阶段监听，确保在任何内部 stopPropagation 阻断前捕获首次触摸与按键
-            const events = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'keydown'];
-            events.forEach(evt => {
-                window.addEventListener(evt, unlockHandler, { capture: true, passive: true });
-                document.addEventListener(evt, unlockHandler, { capture: true, passive: true });
+            const unlockHandler = () => {
+                if (this.muted) return;
+                const ctx = this._getOrCreateContext();
+                if (!ctx) return;
+                if (ctx.state === 'running') {
+                    this.isUnlocked = true;
+                    detach();
+                } else {
+                    ctx.resume().then(() => {
+                        this.isUnlocked = true;
+                        detach();
+                    }).catch(() => {});
+                }
+            };
+            ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, unlockHandler, { passive: true, once: false });
             });
         }
 
-        /**
-         * 8 音道并发管理 (Voice-Stealing)
-         */
         _acquireVoice(node) {
             this.activeVoices = this.activeVoices.filter(v => v.active);
             if (this.activeVoices.length >= this.maxVoices) {
@@ -94,13 +80,80 @@
             if (this.ctx && this.muted) {
                 try { this.ctx.suspend(); } catch(e) {}
             } else if (this.ctx && !this.muted) {
-                this.unlock();
+                try { this.ctx.resume(); } catch(e) {}
             }
         }
 
         toggleMute() {
             this.setMuted(!this.muted);
             return this.muted;
+        }
+
+        playPickup() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(460, now);
+            osc.frequency.exponentialRampToValueAtTime(690, now + 0.055);
+            gain.gain.setValueAtTime(0.095, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.065);
+            osc.onended = () => { voice.active = false; };
+        }
+
+        playSnapTick(willClear = false) {
+            if (this.muted) return;
+            const nowMs = performance.now();
+            if (nowMs - this._lastTickAt < 45) return;
+            this._lastTickAt = nowMs;
+
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(willClear ? 932.33 : 554.37, now);
+            osc.frequency.exponentialRampToValueAtTime(willClear ? 1318.51 : 466.16, now + 0.032);
+            gain.gain.setValueAtTime(willClear ? 0.065 : 0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.04);
+            osc.onended = () => { voice.active = false; };
+        }
+
+        playReject() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(125, now + 0.08);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const voice = this._acquireVoice(osc);
+            osc.start(now);
+            osc.stop(now + 0.09);
+            osc.onended = () => { voice.active = false; };
         }
 
         playPlace() {
@@ -113,19 +166,34 @@
             const gain = ctx.createGain();
 
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(360, now);
-            osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
+            osc.frequency.setValueAtTime(380, now);
+            osc.frequency.exponentialRampToValueAtTime(175, now + 0.085);
 
             gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
             osc.connect(gain);
             gain.connect(ctx.destination);
 
             const voice = this._acquireVoice(osc);
             osc.start(now);
-            osc.stop(now + 0.09);
+            osc.stop(now + 0.095);
             osc.onended = () => { voice.active = false; };
+
+            // 蜂巢晶格清脆泛音
+            const hi = ctx.createOscillator();
+            const hiGain = ctx.createGain();
+            hi.type = 'triangle';
+            hi.frequency.setValueAtTime(840, now);
+            hi.frequency.exponentialRampToValueAtTime(560, now + 0.036);
+            hiGain.gain.setValueAtTime(0.07, now);
+            hiGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            hi.connect(hiGain);
+            hiGain.connect(ctx.destination);
+            const v2 = this._acquireVoice(hi);
+            hi.start(now);
+            hi.stop(now + 0.045);
+            hi.onended = () => { v2.active = false; };
         }
 
         /**
@@ -206,6 +274,84 @@
                 const voice = this._acquireVoice(osc);
                 osc.start(t);
                 osc.stop(t + 0.28);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 撤销时光回溯音效
+         */
+        playUndo() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [523.25, 392.00, 329.63].forEach((freq, idx) => {
+                const t = now + idx * 0.045;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.14, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.13);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 蜂巢换牌音效
+         */
+        playReroll() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [349.23, 440.00, 587.33, 880.00].forEach((freq, idx) => {
+                const t = now + idx * 0.038;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.13, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.12);
+                osc.onended = () => { voice.active = false; };
+            });
+        }
+
+        /**
+         * 600 分充能提示音
+         */
+        playCharge() {
+            if (this.muted) return;
+            const ctx = this._getOrCreateContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            [523.25, 659.25, 1046.50].forEach((freq, idx) => {
+                const t = now + idx * 0.05;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const voice = this._acquireVoice(osc);
+                osc.start(t);
+                osc.stop(t + 0.17);
                 osc.onended = () => { voice.active = false; };
             });
         }

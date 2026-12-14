@@ -34,7 +34,6 @@ html, body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-sans);
-    touch-action: none;
     overscroll-behavior: contain;
 }
 
@@ -49,11 +48,12 @@ body {
     width: 100%;
     max-width: 480px;
     height: 100%;
+    height: 100dvh;
     max-height: 900px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(10px, 3vh, 20px) 16px;
+    padding: max(clamp(10px, 3vh, 20px), env(safe-area-inset-top)) 16px max(clamp(10px, 3vh, 20px), env(safe-area-inset-bottom)) 16px;
     position: relative;
 }
 
@@ -61,19 +61,24 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border-dim);
 }
 
 .brand-title {
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: clamp(0.88rem, 3.6vw, 1.05rem);
     font-weight: 700;
     color: var(--green);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .brand-dot {
     width: 8px;
@@ -81,12 +86,14 @@ body {
     background: var(--green);
     border-radius: 50%;
     box-shadow: 0 0 10px var(--green);
+    flex-shrink: 0;
 }
 
 .hud-ctrls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .btn-icon {
@@ -124,6 +131,21 @@ body {
 .score-item {
     text-align: center;
 }
+.score-item.clickable {
+    cursor: pointer;
+    padding: 4px 10px;
+    margin: -4px -10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.score-item.clickable:hover {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+}
+.score-item.clickable:active {
+    transform: scale(0.96);
+}
 .score-label {
     font-size: 0.7rem;
     color: var(--text-dim);
@@ -143,17 +165,21 @@ body {
 }
 
 .board-container {
-    flex: 1;
+    flex: 1 1 0;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     min-height: 0;
+    overflow: hidden;
+    padding: 2px 0;
 }
 
 #flow-canvas {
-    width: 100%;
-    max-width: 400px;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 400px);
+    max-height: 100%;
     aspect-ratio: 1 / 1;
     display: block;
     border-radius: 14px;
@@ -166,23 +192,39 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 4px 4px 4px;
+    gap: 8px;
+    padding: 8px 4px 2px 4px;
+    flex-shrink: 0;
 }
 
 .level-switch-btn {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-dim);
     color: var(--text-main);
-    padding: 8px 18px;
+    padding: 8px 10px;
     border-radius: 10px;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     cursor: pointer;
     transition: all 0.2s;
+    flex: 1;
+    white-space: nowrap;
 }
 .level-switch-btn:hover {
     border-color: var(--green);
     color: var(--green);
+}
+.level-switch-btn.hint-btn {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.42);
+    color: var(--amber);
+    font-weight: 700;
+}
+.level-switch-btn.hint-btn:hover {
+    background: rgba(251, 191, 36, 0.22);
+    border-color: var(--amber);
+    color: #fef08a;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
 }
 
 .modal-overlay {
@@ -253,8 +295,10 @@ body {
 /* 玩法说明弹窗样式 */
 .modal-content.help-box {
     max-width: 400px;
-    max-height: 84vh;
+    max-height: 84dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     text-align: left;
     padding: 24px 20px;
 }
@@ -292,4 +336,84 @@ body {
     color: #fff;
     font-size: 0.72rem;
 }
+
+/* 关卡速选弹窗 */
+.modal-content.level-box {
+    max-width: 390px;
+    max-height: 82dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.level-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.level-progress-sub {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+}
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    padding: 2px 0;
+}
+.level-cell-btn {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 10px 4px 8px;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.15s, border-color 0.2s, background-color 0.2s;
+}
+.level-cell-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.1);
+    transform: translateY(-1px);
+}
+.level-cell-btn.current {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.18);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+}
+.level-cell-btn.cleared {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.14);
+}
+.level-cell-btn.cleared.current {
+    border-color: var(--cyan);
+}
+.level-num {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.level-size-tag {
+    font-size: 0.62rem;
+    color: var(--text-dim);
+}
+.level-check {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font-size: 0.68rem;
+    color: var(--green);
+    font-weight: 900;
+}
+
 

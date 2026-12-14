@@ -27,11 +27,11 @@
 html, body {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     overflow: hidden;
     background-color: var(--bg-main);
     font-family: var(--font-family);
     color: var(--text-primary);
-    touch-action: none;
     overscroll-behavior: contain;
 }
 
@@ -43,7 +43,7 @@ html, body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)) 16px;
     position: relative;
     background: radial-gradient(circle at 50% 15%, #24112e 0%, #07090e 80%);
 }
@@ -53,39 +53,84 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 6px;
 }
 
 .brand-title {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 1.05rem;
+    gap: 6px;
+    font-size: clamp(0.84rem, 3vw, 1.05rem);
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.8px;
     color: #ffffff;
     text-shadow: 0 0 12px var(--accent-pink);
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .brand-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--accent-pink);
     box-shadow: 0 0 8px var(--accent-pink);
+    flex-shrink: 0;
 }
 
 .hud-ctrls {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: clamp(3px, 1vw, 6px);
+    flex-shrink: 0;
+}
+
+.btn-speed {
+    height: clamp(30px, 7.5vw, 34px);
+    padding: 0 clamp(6px, 1.6vw, 9px);
+    border-radius: var(--radius-sm);
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.42);
+    color: var(--accent-cyan);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: clamp(0.68rem, 2.2vw, 0.76rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn-speed:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    border-color: var(--accent-cyan);
+}
+
+.btn-speed.fast {
+    background: rgba(236, 72, 153, 0.18);
+    border-color: rgba(236, 72, 153, 0.65);
+    color: #f9a8d4;
+}
+
+.btn-speed.slow {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #6ee7b7;
 }
 
 .btn-icon {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    width: 34px;
-    height: 34px;
+    width: clamp(30px, 7.5vw, 34px);
+    height: clamp(30px, 7.5vw, 34px);
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
@@ -101,11 +146,52 @@ html, body {
     box-shadow: 0 0 10px var(--border-glow);
 }
 
+@media (max-width: 400px) {
+    .game-viewport {
+        padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
+    }
+    .brand-title {
+        font-size: 0.7rem;
+        letter-spacing: 0.2px;
+        gap: 4px;
+    }
+    .brand-dot {
+        width: 6px;
+        height: 6px;
+    }
+    .hud-ctrls {
+        gap: 2px;
+    }
+    .btn-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 0.82rem;
+    }
+    .btn-speed {
+        height: 26px;
+        padding: 0 4px;
+        font-size: 0.62rem;
+    }
+    .select-header {
+        gap: 6px;
+    }
+    .select-title-group h2 {
+        font-size: 0.78rem;
+    }
+    .select-title-group p {
+        font-size: 0.68rem;
+    }
+    .select-header > div:last-child {
+        gap: 3px !important;
+        flex-shrink: 0;
+    }
+}
+
 /* 状态展示板 (4 列) */
 .score-board {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    gap: 6px;
     background: var(--bg-card);
     padding: 8px 10px;
     border-radius: var(--radius-md);
@@ -116,6 +202,7 @@ html, body {
 
 .score-item {
     text-align: center;
+    min-width: 0;
 }
 
 .score-label {
@@ -149,10 +236,8 @@ html, body {
 
 #beats-canvas {
     display: block;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     border-radius: var(--radius-md);
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(236, 72, 153, 0.15);
     background: rgba(12, 14, 24, 0.9);
@@ -166,6 +251,7 @@ html, body {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     padding-top: 10px;
+    touch-action: none;
 }
 
 .hit-pad-btn {
@@ -219,7 +305,8 @@ html, body {
     padding: 20px;
 }
 
-.modal-overlay.visible {
+.modal-overlay.visible,
+.modal-overlay.active {
     opacity: 1;
     pointer-events: auto;
 }
@@ -237,7 +324,8 @@ html, body {
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.modal-overlay.visible .modal-content {
+.modal-overlay.visible .modal-content,
+.modal-overlay.active .modal-content {
     transform: scale(1);
 }
 
@@ -281,8 +369,10 @@ html, body {
 /* 玩法说明弹窗 */
 .help-box {
     text-align: left;
-    max-height: 80vh;
+    max-height: 80dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
 }
 
 .help-box h3 {
@@ -326,14 +416,20 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 12px;
     border-bottom: 1px solid rgba(236, 72, 153, 0.2);
 }
 
+.select-title-group {
+    min-width: 0;
+}
+
 .select-title-group h2 {
-    font-size: 1.25rem;
+    font-size: clamp(0.8rem, 3.6vw, 1.12rem);
     font-weight: 900;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
     background: linear-gradient(135deg, #fff 30%, var(--accent-pink) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -348,6 +444,8 @@ html, body {
 .song-list-container {
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     padding: 12px 2px;
     display: flex;
     flex-direction: column;
@@ -427,12 +525,16 @@ html, body {
     padding: 2px 8px;
     border-radius: 4px;
     letter-spacing: 0.5px;
-    animation: pulseBadge 1.2s infinite alternate;
 }
 
-@keyframes pulseBadge {
-    from { opacity: 0.75; transform: scale(0.97); }
-    to { opacity: 1; transform: scale(1.03); }
+@media (prefers-reduced-motion: no-preference) {
+    .playing-pulse-badge {
+        animation: pulseBadge 1.2s infinite alternate;
+    }
+    @keyframes pulseBadge {
+        from { opacity: 0.75; transform: scale(0.97); }
+        to { opacity: 1; transform: scale(1.03); }
+    }
 }
 
 .song-card-header {
@@ -542,7 +644,7 @@ html, body {
 
 .countdown-overlay.visible {
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
 }
 
 .countdown-number {
@@ -550,11 +652,15 @@ html, body {
     font-weight: 900;
     color: #fff;
     text-shadow: 0 0 30px var(--accent-pink), 0 0 60px var(--accent-cyan);
-    animation: countPulse 0.6s ease-out infinite alternate;
 }
 
-@keyframes countPulse {
-    from { transform: scale(0.9); }
-    to { transform: scale(1.1); }
+@media (prefers-reduced-motion: no-preference) {
+    .countdown-number {
+        animation: countPulse 0.6s ease-out infinite alternate;
+    }
+    @keyframes countPulse {
+        from { transform: scale(0.9); }
+        to { transform: scale(1.1); }
+    }
 }
 

@@ -23,15 +23,14 @@
 }
 
 html, body {
-    touch-action: none !important;
     overscroll-behavior: contain !important;
-    -webkit-overflow-scrolling: auto;
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-stack);
     overflow: hidden;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -45,11 +44,12 @@ canvas {
     width: 100%;
     max-width: 520px;
     height: 100%;
+    height: 100dvh;
     max-height: 900px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 16px;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) 16px;
     position: relative;
     background: radial-gradient(circle at 50% 25%, #182235 0%, #0b0e14 75%);
 }
@@ -59,6 +59,7 @@ canvas {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 8px;
 }
 
@@ -66,11 +67,15 @@ canvas {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 1.1rem;
+    font-size: clamp(0.92rem, 3.2vw, 1.1rem);
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     color: #ffffff;
     text-shadow: 0 0 12px var(--accent-cyan);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .brand-dot {
@@ -79,19 +84,21 @@ canvas {
     border-radius: 50%;
     background: var(--accent-cyan);
     box-shadow: 0 0 8px var(--accent-cyan);
+    flex-shrink: 0;
 }
 
 .hud-ctrls {
     display: flex;
-    gap: 8px;
+    gap: clamp(4px, 1.5vw, 8px);
+    flex-shrink: 0;
 }
 
 .btn-icon {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    width: 36px;
-    height: 36px;
+    width: clamp(32px, 8.5vw, 36px);
+    height: clamp(32px, 8.5vw, 36px);
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
@@ -110,8 +117,8 @@ canvas {
 /* 状态展示板 */
 .score-board {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
     background: var(--bg-card);
     padding: 10px 14px;
     border-radius: var(--radius-md);
@@ -121,6 +128,25 @@ canvas {
 
 .score-item {
     text-align: center;
+}
+
+.score-item.clickable {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    padding: 2px 4px;
+    margin: -2px -4px;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.score-item.clickable:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.32);
+}
+
+.level-caret {
+    font-size: 0.72rem;
+    opacity: 0.75;
+    margin-left: 2px;
 }
 
 .score-label {
@@ -152,15 +178,18 @@ canvas {
 
 /* 核心画布区域 */
 .board-container {
-    flex: 1;
+    flex: 1 1 0;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    min-height: 280px;
+    min-height: 0;
+    overflow: hidden;
 }
 
 #optics-canvas {
+    max-width: 100%;
+    max-height: 100%;
     border-radius: var(--radius-lg);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.15);
     background: #0f141f;
@@ -172,7 +201,8 @@ canvas {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 10px;
+    margin-top: 8px;
+    flex-shrink: 0;
 }
 
 .level-switch-btn {
@@ -216,7 +246,8 @@ canvas {
     z-index: 100;
 }
 
-.modal-overlay.visible {
+.modal-overlay.visible,
+.modal-overlay.active {
     opacity: 1;
     pointer-events: auto;
 }
@@ -273,8 +304,17 @@ canvas {
 
 /* 玩法说明弹窗专项 */
 .help-box {
-    max-height: 85vh;
+    max-height: 85dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+.level-box {
+    max-height: 84dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
 }
 
 .help-section {
@@ -314,4 +354,55 @@ canvas {
     font-family: monospace;
     font-size: 0.82rem;
     color: var(--accent-cyan);
+}
+
+/* 关卡速选弹窗网格 */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.level-tile {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 10px 4px;
+    color: var(--text-primary);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.level-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-cyan);
+    background: rgba(0, 240, 255, 0.12);
+}
+
+.level-tile.cleared {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+}
+
+.level-tile.current {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 240, 255, 0.2);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
+}
+
+.level-tile-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    opacity: 0.85;
 }

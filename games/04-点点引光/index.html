@@ -23,9 +23,9 @@
 
         <!-- 积分显示板 -->
         <section class="score-board">
-            <div class="score-item">
-                <div class="score-label">LEVEL</div>
-                <div id="level-label-val" class="score-value">1/8</div>
+            <div id="btn-level-select" class="score-item clickable" role="button" tabindex="0" title="点击快速选关">
+                <div class="score-label">LEVEL ▾</div>
+                <div id="level-label-val" class="score-value">1/15</div>
             </div>
             <div class="score-item">
                 <div class="score-label">COVERAGE</div>
@@ -42,11 +42,24 @@
             <canvas id="flow-canvas"></canvas>
         </main>
 
-        <!-- 底部切关栏 -->
+        <!-- 底部切关与提示栏 -->
         <footer class="bottom-panel">
             <button id="btn-prev-lvl" class="level-switch-btn">◀ 上一关</button>
+            <button id="btn-hint" class="level-switch-btn hint-btn" title="光轨提示 (快捷键 H)">💡 提示</button>
             <button id="btn-next-lvl" class="level-switch-btn">下一关 ▶</button>
         </footer>
+
+        <!-- 关卡速选弹窗 -->
+        <div id="level-modal" class="modal-overlay">
+            <div class="modal-content level-box">
+                <div class="level-modal-header">
+                    <h2 class="modal-title" style="margin-bottom:0; font-size:1.15rem;">⚡ 选择关卡 (15 关)</h2>
+                    <button id="btn-close-levels" class="btn-icon" title="关闭">✕</button>
+                </div>
+                <div id="level-progress-text" class="level-progress-sub">已通关 0 / 15 关</div>
+                <div id="level-grid" class="level-grid"></div>
+            </div>
+        </div>
 
         <!-- 关卡通关结算弹窗 -->
         <div id="victory-modal" class="modal-overlay">
@@ -59,13 +72,24 @@
             </div>
         </div>
 
+        <!-- 暂停弹窗 -->
+        <div id="pause-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">GAME PAUSED</h2>
+                <p class="modal-desc">
+                    游戏已暂停，光路能量已冻结。
+                </p>
+                <button id="btn-resume" class="btn-primary">继续游戏 (RESUME)</button>
+            </div>
+        </div>
+
         <!-- 玩法说明弹窗 -->
         <div id="help-modal" class="modal-overlay">
             <div class="modal-content help-box">
                 <h2 class="modal-title" style="text-align: center;">💡 点点引光 · 玩法说明</h2>
                 <div class="help-section">
                     <div class="help-section-title">🎯 核心目标</div>
-                    <div class="help-text">在网格中连接相同颜色的发光节点，铺设完整能量回路，实现全盘 100% 贯通。</div>
+                    <div class="help-text">在 5×5 至 8×8 共 15 个渐进网格关卡中，连接相同颜色的发光节点，铺设完整能量回路并实现全盘 100% 贯通。</div>
                 </div>
                 <div class="help-section">
                     <div class="help-section-title">⚡ 胜负规则 (两条铁律)</div>
@@ -75,11 +99,12 @@
                     </ul>
                 </div>
                 <div class="help-section">
-                    <div class="help-section-title">🕹️ 操作指南</div>
+                    <div class="help-section-title">🕹️ 操作与提示指南</div>
                     <ul class="help-list">
-                        <li><strong>移动端 / 平板：</strong> 手指按住发光端点，滑动绘制光纤回路；沿原路往回滑可快速撤销缩回。</li>
-                        <li><strong>电脑端：</strong> 鼠标左键按住拖拽连线，松开确认。</li>
-                        <li><strong>快捷键：</strong> <span class="help-key">R</span> 重置本关 / <span class="help-key">◀</span> <span class="help-key">▶</span> 切换上下关卡 / <span class="help-key">?</span> 开启本说明。</li>
+                        <li><strong>连线与回退：</strong> 鼠标左键或手指按住发光端点拖拽连线；沿原路往回滑可平滑撤销缩回。</li>
+                        <li><strong>💡 光轨提示 (Hint)：</strong> 点击底部 <span class="help-key">💡 提示</span> 或按 <span class="help-key">H</span>，画布将以脉动虚线光轨闪烁演示一对未完成颜色的正确路径 2.5 秒；闪烁期间再次点击可自动铺设该条光路！</li>
+                        <li><strong>快速选关：</strong> 点击顶部 <span class="help-key">LEVEL ▾</span> 卡片打开 15 关速选面板，可查看通关勾选印记并随时跳关。</li>
+                        <li><strong>快捷键：</strong> <span class="help-key">H</span> 提示 / <span class="help-key">R</span> 重置本关 / <span class="help-key">◀</span> <span class="help-key">▶</span> 切换上下关 / <span class="help-key">?</span> 玩法说明。</li>
                     </ul>
                 </div>
                 <button id="btn-close-help" class="btn-primary" style="margin-top: 10px;">我知道了，开始引光！</button>

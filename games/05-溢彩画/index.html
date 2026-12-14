@@ -24,9 +24,9 @@
 
         <!-- 关卡与步数状态板 -->
         <section class="score-board">
-            <div class="score-item">
-                <div class="score-label">LEVEL</div>
-                <div id="level-label-val" class="score-value">1/10</div>
+            <div id="btn-level-select" class="score-item clickable" role="button" tabindex="0" title="点击快速选关">
+                <div class="score-label">LEVEL ▾</div>
+                <div id="level-label-val" class="score-value">1/20</div>
             </div>
             <div class="score-item">
                 <div class="score-label">STEPS LEFT</div>
@@ -50,11 +50,24 @@
             </div>
         </section>
 
-        <!-- 底部切关与操作栏 -->
+        <!-- 底部切关与提示操作栏 -->
         <footer class="bottom-panel">
             <button id="btn-prev-lvl" class="level-switch-btn">◀ 上一关</button>
+            <button id="btn-hint" class="level-switch-btn hint-btn" title="智能求解提示 (快捷键 H)">💡 提示</button>
             <button id="btn-next-lvl" class="level-switch-btn">下一关 ▶</button>
         </footer>
+
+        <!-- 关卡速选弹窗 -->
+        <div id="level-modal" class="modal-overlay">
+            <div class="modal-content level-box">
+                <div class="level-modal-header">
+                    <h2 class="modal-title" style="margin-bottom:0; font-size:1.15rem; text-align:left;">🎨 溢彩画册 (20 关)</h2>
+                    <button id="btn-close-levels" class="btn-icon" title="关闭">✕</button>
+                </div>
+                <div id="level-progress-text" class="level-progress-sub">已通关 0 / 20 关</div>
+                <div id="level-grid" class="level-grid"></div>
+            </div>
+        </div>
 
         <!-- 关卡通关结算弹窗 -->
         <div id="victory-modal" class="modal-overlay">
@@ -82,6 +95,17 @@
             </div>
         </div>
 
+        <!-- 暂停弹窗 -->
+        <div id="pause-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">GAME PAUSED</h2>
+                <p class="modal-desc">
+                    画境暂凝，墨色停驻。
+                </p>
+                <button id="btn-resume" class="btn-primary">继续作画 (RESUME)</button>
+            </div>
+        </div>
+
         <!-- 玩法说明弹窗 -->
         <div id="help-modal" class="modal-overlay">
             <div class="modal-content help-box">
@@ -95,15 +119,16 @@
                     <ul class="help-list">
                         <li><strong>连通蔓延：</strong> 在调色盘选择画笔颜色后，点击棋盘上任意色块，该色块及其所有上下左右相连的同色区域将瞬间被新色彩浸润吞并。</li>
                         <li><strong>步数限制：</strong> 每次有效染色消耗 1 点步数。当步数归零前若未实现全盘纯色即告失败。</li>
-                        <li><strong>每关必解：</strong> 本游戏全部 10 个关卡均通过广度优先算法验证，100% 存在完美最优解。</li>
+                        <li><strong>每关必解：</strong> 本游戏全部 20 个关卡（5×5 至 9×9）均通过图论最优步数求解器严格验证，100% 存在完美最优解！</li>
                     </ul>
                 </div>
                 <div class="help-section">
-                    <div class="help-section-title">🕹️ 操作指南</div>
+                    <div class="help-section-title">🕹️ 操作与智能提示</div>
                     <ul class="help-list">
                         <li><strong>选择颜色：</strong> 点击底部的调色盘颜色圆环，或使用键盘数字键 <span class="help-key">1</span> ~ <span class="help-key">5</span> 极速切换。</li>
-                        <li><strong>染色方块：</strong> 点击或触摸目标方块即可泼墨染色。</li>
-                        <li><strong>撤销与重试：</strong> 随时按 <span class="help-key">Z</span> 撤销上一步（步数自动恢复），按 <span class="help-key">R</span> 重置本关，按 <span class="help-key">◀</span> <span class="help-key">▶</span> 自由切关。</li>
+                        <li><strong>💡 智能提示 (Hint)：</strong> 点击底部 <span class="help-key">💡 提示</span> 或按 <span class="help-key">H</span>，实时基于当前盘面运算最优落点格与推荐色环，在画布与调色盘同步脉冲高亮！</li>
+                        <li><strong>画册速选：</strong> 点击顶部 <span class="help-key">LEVEL ▾</span> 卡片打开 20 关速选面板，随时跳关并查看已通关印记。</li>
+                        <li><strong>撤销与重试：</strong> 按 <span class="help-key">Z</span> 撤销上一步，按 <span class="help-key">R</span> 重置本关，按 <span class="help-key">◀</span> <span class="help-key">▶</span> 自由切关。</li>
                     </ul>
                 </div>
                 <button id="btn-close-help" class="btn-primary" style="margin-top: 10px;">我知道了，开始泼墨！</button>

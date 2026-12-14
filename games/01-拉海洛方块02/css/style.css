@@ -36,7 +36,6 @@ html, body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-sans);
-    touch-action: none;
     overscroll-behavior: contain;
 }
 
@@ -51,11 +50,12 @@ body {
     width: 100%;
     max-width: 480px;
     height: 100%;
+    height: 100dvh;
     max-height: 920px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(8px, 2vh, 16px) 14px;
+    padding: max(clamp(8px, 2vh, 16px), env(safe-area-inset-top)) 14px max(clamp(8px, 2vh, 16px), env(safe-area-inset-bottom)) 14px;
     position: relative;
 }
 
@@ -64,19 +64,24 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--border-dim);
 }
 
 .brand-title {
     font-family: var(--font-mono);
-    font-size: 1rem;
+    font-size: clamp(0.76rem, 3.2vw, 0.92rem);
     font-weight: 700;
     color: var(--cyan);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .brand-dot {
     width: 8px;
@@ -84,12 +89,56 @@ body {
     background: var(--cyan);
     border-radius: 50%;
     box-shadow: 0 0 10px var(--cyan);
+    flex-shrink: 0;
+}
+
+/* 顶部标准/极速双模式切换胶囊 */
+.mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(13, 20, 38, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    white-space: nowrap;
+}
+
+.mode-btn:active {
+    transform: scale(0.95);
+}
+
+.mode-btn.active[data-mode="standard"] {
+    background: rgba(0, 240, 255, 0.18);
+    color: var(--cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.mode-btn.active[data-mode="turbo"] {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(236, 72, 153, 0.28));
+    color: var(--amber);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
 }
 
 .hud-ctrls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
 }
 
 .btn-icon {
@@ -129,7 +178,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    width: 76px;
+    width: clamp(58px, 16vw, 76px);
+    flex-shrink: 0;
 }
 
 .panel-box {
@@ -139,6 +189,11 @@ body {
     padding: 6px 4px;
     text-align: center;
     backdrop-filter: blur(8px);
+    transition: border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.panel-box.hold-locked {
+    opacity: 0.52;
+    border-color: rgba(148, 163, 184, 0.22);
 }
 
 .panel-title {
@@ -150,17 +205,66 @@ body {
 }
 
 .panel-canvas {
-    width: 60px;
-    height: 60px;
+    width: min(58px, 100%);
+    height: auto;
+    aspect-ratio: 58 / 52;
     display: block;
     margin: 0 auto;
 }
 
+/* NEXT 3联队列预览 */
+.next-queue-box {
+    padding: 6px 4px;
+}
+
+.next-slot-main {
+    padding-bottom: 4px;
+    border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+}
+
+.next-sub-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-top: 4px;
+}
+
+.panel-canvas-sub {
+    width: min(54px, 100%);
+    height: auto;
+    aspect-ratio: 54 / 36;
+    display: block;
+    margin: 0 auto;
+    opacity: 0.85;
+}
+
+.mult-tag {
+    display: none;
+    margin-left: 2px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 0.58rem;
+    font-weight: 800;
+    background: rgba(251, 191, 36, 0.22);
+    color: var(--amber);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    vertical-align: middle;
+}
+.mult-tag.visible {
+    display: inline-block;
+}
+
 .panel-stat-val {
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
     color: #fff;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.2s ease;
+}
+.panel-stat-val.pop {
+    transform: scale(1.16);
+    text-shadow: 0 0 12px var(--cyan-glow);
 }
 .panel-stat-val.score {
     color: var(--cyan);
@@ -168,16 +272,28 @@ body {
 .panel-stat-val.best {
     color: var(--amber);
 }
+.panel-stat-val.combo {
+    color: var(--text-dim);
+}
+.combo-panel.hot {
+    border-color: rgba(236, 72, 153, 0.55);
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.22);
+}
+.combo-panel.hot .panel-stat-val.combo {
+    color: var(--pink);
+}
 
 /* 核心下落井口 Canvas */
 .well-container {
-    height: 100%;
+    width: auto;
+    height: auto;
+    max-width: 100%;
     max-height: 520px;
-    aspect-ratio: 10 / 20;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
+    flex-shrink: 0;
 }
 
 #well-canvas {
@@ -202,6 +318,7 @@ body {
     border: 1px solid var(--border-dim);
     border-radius: 14px;
     padding: 6px 8px;
+    touch-action: none;
 }
 
 .pad-row {
@@ -249,6 +366,9 @@ body {
     border-color: rgba(168, 85, 247, 0.35);
     color: var(--violet);
 }
+.pad-btn.hold-used {
+    opacity: 0.45;
+}
 
 .combo-banner {
     position: absolute;
@@ -273,6 +393,17 @@ body {
 .combo-banner.show {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1.1);
+}
+.combo-banner.tetra {
+    background: linear-gradient(135deg, #fbbf24, #00f0ff, #ec4899);
+    color: #050811;
+    box-shadow: 0 0 32px rgba(251, 191, 36, 0.85), 0 0 16px rgba(0, 240, 255, 0.7);
+    font-size: 1.2rem;
+}
+.combo-banner.combo {
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    color: #fff;
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.8);
 }
 
 .modal-overlay {
@@ -343,10 +474,27 @@ body {
 /* 玩法说明弹窗样式 */
 .modal-content.help-box {
     max-width: 400px;
-    max-height: 84vh;
+    max-height: 84dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     text-align: left;
     padding: 24px 20px;
+}
+
+@media (max-width: 410px) {
+    .game-viewport {
+        padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) 10px;
+    }
+    .mode-btn {
+        padding: 3px 6px;
+        font-size: 0.64rem;
+    }
+    .btn-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.88rem;
+    }
 }
 .help-section {
     margin-bottom: 14px;

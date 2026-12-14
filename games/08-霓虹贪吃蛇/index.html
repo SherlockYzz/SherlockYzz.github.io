@@ -16,9 +16,9 @@
             </div>
             <div class="hud-ctrls">
                 <button id="btn-mode" class="btn-mode" title="切换穿墙/经典模式">穿墙</button>
-                <button id="btn-help" class="btn-icon" title="玩法说明">?</button>
-                <button id="btn-mute" class="btn-icon" title="静音切换">音效</button>
-                <button id="btn-restart" class="btn-icon" title="重开一局">重来</button>
+                <button id="btn-restart" class="btn-icon" title="重开一局 (R)">🔄</button>
+                <button id="btn-mute" class="btn-icon" title="静音切换 (M)">🔊</button>
+                <button id="btn-help" class="btn-icon" title="玩法说明 (?)">❓</button>
             </div>
         </header>
 
@@ -33,13 +33,14 @@
                 <div id="combo-val" class="score-value combo">x1</div>
             </div>
             <div class="score-item">
-                <div class="score-label">BEST</div>
+                <div id="best-label" class="score-label">BEST · 穿墙</div>
                 <div id="high-score-val" class="score-value high">0</div>
             </div>
         </section>
 
-        <!-- 20x20 赛博霓虹蛇盘面 -->
+        <!-- 15x15 赛博霓虹蛇盘面 -->
         <main class="board-container">
+            <div id="buff-bar" class="buff-bar" aria-live="polite"></div>
             <canvas id="snake-canvas" tabindex="0"></canvas>
             <div id="combo-banner" class="combo-banner">⚡ OVERDRIVE x2</div>
             <div id="start-hint" class="start-hint">按方向键 / WASD 或点击下方方向键开始</div>
@@ -90,17 +91,20 @@
                     <p class="help-text">操控赛博光蛇吞噬霓虹能量豆，不断拉长身躯并刷新最高得分！</p>
                 </div>
                 <div class="help-section">
-                    <div class="help-section-title">⚡ 特殊机制</div>
+                    <div class="help-section-title">⚡ 特殊机制与赛博道具</div>
                     <ul class="help-list">
-                        <li><b>穿墙 / 经典模式</b>：点击右上角模式按钮切换；穿墙模式可从边缘循环穿梭，适合轻松摸鱼。</li>
+                        <li><b>穿墙 / 经典模式</b>：点击右上角模式按钮切换，两种模式分别记录独立最高分；穿墙模式可从边缘循环穿梭，经典模式触墙即损。</li>
                         <li><b>金色超频核</b>：每吃 5 颗普通豆刷出一颗限时金核，吞噬获 <b>+30 高分</b> 与连击爆发。</li>
-                        <li><b>连续吞噬连击</b>：在 4 秒内连续吃豆叠加 COMBO 倍率，分数更高！</li>
+                        <li><b>⚡ 双倍芯片 (2X)</b>：盘面限时 8 秒刷新，拾取后 <b>10 秒内吃豆得分翻倍</b>！</li>
+                        <li><b>❄️ 时空冰晶 (SLOW)</b>：拾取后 <b>8 秒内显著减缓蛇速</b>，绝境精准走位救命！</li>
+                        <li><b>🛡️ 相位护盾 (SHIELD)</b>：抵挡一次撞墙或撞自身致命碰撞，触发相位折跃/穿透并破碎保命！</li>
+                        <li><b>连续吞噬连击</b>：在 4.8 秒内连续吃豆叠加 COMBO 倍率，分数更高！</li>
                     </ul>
                 </div>
                 <div class="help-section">
                     <div class="help-section-title">🎮 操作方式</div>
                     <ul class="help-list">
-                        <li><b>键盘</b>：方向键或 WASD 转向（内置双步防误触缓冲），按住 Shift 冲刺，空格暂停。</li>
+                        <li><b>键盘</b>：方向键或 WASD 转向（内置双步防误触缓冲），按住 Shift 冲刺，Space / P 暂停，R 重开，M 静音。</li>
                         <li><b>鼠标 / 触控</b>：点击底部方向键或在棋盘上直接滑动转向。</li>
                     </ul>
                 </div>
