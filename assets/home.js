@@ -267,16 +267,16 @@ const PET_CHARACTERS = {
         atlasFallback: 'assets/aemeath_spritesheet_v2_transparent.png',
         ringBg: 'radial-gradient(ellipse at center, rgba(0, 240, 255, 0.45) 0%, rgba(255, 117, 140, 0.25) 50%, transparent 75%)',
         phrases: [
-            "「真相，永远只有一个。」",
-            "「我很好奇！」",
-            "「El Psy Congroo！」",
-            "「【告】环境已解析，请交给我。」",
-            "「今天的风儿，甚是喧嚣啊。」",
-            "「带你去月球，我答应过的。」",
-            "「不一定要做的事就不做。」",
-            "「努力不会背叛，虽然梦想会。」",
-            "「重要的不是活多久，而是怎样活。」",
-            "「来吧，游戏开始了！」"
+            "嘿，同步率满格，抓到你啦！",
+            "这页的数据流很安静，我在听哦。",
+            "要不要一起折架纸飞机，飞去星海？",
+            "哼哼，电子幽灵可不会被轻易甩掉。",
+            "飞行雪绒电台，今天也正常营业！",
+            "代码写累的话，就歇一小会儿吧。",
+            "只要你还能看见我，我就不算走失。",
+            "别戳太快呀，信号要晃晕啦！",
+            "这片星光不错，很适合慢慢逛。",
+            "旅途愉快，记得常回来看看我。"
         ]
     },
     ruoxi: {
@@ -291,16 +291,16 @@ const PET_CHARACTERS = {
         sleepStrip: 'assets/ruoxi_sleep.png',
         ringBg: 'radial-gradient(ellipse at center, rgba(255, 117, 140, 0.45) 0%, rgba(168, 85, 247, 0.25) 50%, transparent 75%)',
         phrases: [
-            "「哇库哇库（Waku Waku）！」",
-            "「嘟嘟噜～真由氏☆登场！」",
-            "「真是可爱呢。」",
-            "「西片，你刚才是不是脸红了？」",
-            "「你看得见我吗，咲太？」",
-            "「快去吃饭吧，饭菜正香呢！」",
-            "「巧克力螺卷，该从哪头吃呢？」",
-            "「此时此刻，你是最幸福的人吗？」",
-            "「主上，若曦一直在呢~」",
-            "「星海很深，但代码会替我们点亮坐标。」"
+            "嗯……我在呢，主人。",
+            "脚步声一响，耳朵就先竖起来了。",
+            "才没有在等你……只是刚好没睡着。",
+            "夜深了，别把眼睛看累了。",
+            "(抱紧尾巴) 有点困了，我靠一会儿。",
+            "写完这一段，就去倒杯温水吧。",
+            "哼，再戳耳朵，我可要躲起来了。",
+            "有我在，这间屋子不会太冷清的。",
+            "做得不错。(尾巴轻轻晃了一下)",
+            "慢慢来，我就在角落陪着你。"
         ]
     }
 };
@@ -474,7 +474,9 @@ class WebSpritePetEngine {
     toggleCharacter() {
         const cur = PET_CHARACTERS[this.currentCharId] || PET_CHARACTERS.aemeath;
         const nextId = cur.switchTarget || 'aemeath';
+        compPhraseIdx = -1;
         this.loadCharacter(nextId, false);
+        if (typeof showCompanionSpeech === 'function') showCompanionSpeech();
     }
 
     setAnim(name, onDone = null, force = false) {
@@ -634,7 +636,7 @@ if (switchBtnBubble) {
 }
 
 // ================= 传讯台词气泡系统 (微型灵动 · 动态时长 · 点击即消 · 滚动避让) =================
-let compPhraseIdx = 0;
+let compPhraseIdx = -1;
 let bubbleTimer = null;
 
 let bubbleScrollStartY = 0;
