@@ -997,6 +997,7 @@ const terminalCommands = {
         appendTermLine('[Languages]    : C / C++, JavaScript / TypeScript, Python, Java', 'cyan');
         appendTermLine('[3D & Visuals] : Three.js, WebGL / GLSL, Blender PBR, Live2D, VRM, Web Audio', 'sakura');
         appendTermLine('[AI & Data]    : AI Agent, RAG, ONNX Runtime, TensorFlow.js, JSON Schema', 'cyan');
+        appendTermLine('[AI Dev Tools] : Codex (GPT), Antigravity (Gemini), Claude Code (Opus / Fable)', 'cyan');
         appendTermLine('[Web & Tools]  : HTML5/CSS3, Vue, uni-app, Electron, Node.js, Spring, Git/Actions, PWA', 'green');
     },
     stats: () => {
