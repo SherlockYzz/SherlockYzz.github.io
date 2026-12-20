@@ -780,7 +780,7 @@ body[data-visual-mode="5"] .tech-stack-card {
   rgba(12, 14, 38, 0.84);
 }
 
-/* ================= V5.0 Extra Shooting Stars & 3-Plane 2.5D Parallax Content Backdrop ================= */
+/* ================= V5.3 Refined Minimalist 3-Plane 2.5D Starry-Astrolabe Parallax ================= */
 .shooting-star-2 {
  left: 32%; top: 11%; width: 13vw;
  animation-duration: 12.5s; animation-delay: -5.4s;
@@ -792,46 +792,111 @@ body[data-visual-mode="5"] .tech-stack-card {
 
 .parallax-25d-stage {
  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
- opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+ perspective: 1200px; transform-style: preserve-3d;
+ opacity: 0; transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.scrolled-past-hero .parallax-25d-stage { opacity: 1; }
+
+/* Balanced twilight reading scrim: preserves luminous starry aurora & crisp astrolabe without darkness or clutter */
 body.scrolled-past-hero::after {
  background:
-  linear-gradient(90deg, rgba(8, 13, 38, 0.56), rgba(11, 16, 44, 0.34) 40%, rgba(11, 16, 44, 0.34) 60%, rgba(8, 13, 38, 0.54)),
-  linear-gradient(180deg, rgba(8, 12, 34, 0.68), rgba(10, 16, 42, 0.24) 24%, rgba(10, 16, 42, 0.26) 78%, rgba(8, 12, 34, 0.72));
+  linear-gradient(90deg, rgba(8, 13, 38, 0.16) 0%, rgba(10, 16, 44, 0.42) 24%, rgba(10, 16, 44, 0.46) 50%, rgba(10, 16, 44, 0.42) 76%, rgba(8, 13, 38, 0.16) 100%),
+  linear-gradient(180deg, rgba(8, 13, 36, 0.46) 0%, rgba(10, 16, 42, 0.08) 20%, rgba(10, 16, 42, 0.10) 82%, rgba(8, 13, 36, 0.54) 100%);
 }
-body.scrolled-past-hero :is(#webgl-stage, #viewport-canvas) { opacity: 0.34; }
+body.scrolled-past-hero :is(#webgl-stage, #viewport-canvas) { opacity: 0.44; }
+
+/* Subtle scroll-driven chapter atmosphere tints */
+body[data-chapter="projects"] .p25d-far { filter: saturate(1.16) brightness(1.06) hue-rotate(0deg); }
+body[data-chapter="tech-stack"] .p25d-far { filter: saturate(1.20) brightness(1.08) hue-rotate(-8deg); }
+body[data-chapter="exploring"] .p25d-far { filter: saturate(1.18) brightness(1.06) hue-rotate(12deg); }
+body[data-chapter="about"] .p25d-far { filter: saturate(1.14) brightness(1.04) hue-rotate(5deg); }
 
 .p25d-layer {
- position: absolute; inset: -8%;
+ position: absolute; inset: -9%;
  will-change: transform;
- transform: translate3d(0, 0, 0) scale(1.06);
+ transform: translate3d(0, 0, 0) scale(1.07);
+ transform-origin: center center;
 }
 .p25d-layer img {
  width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.p25d-far { opacity: 0.62; filter: saturate(1.04) brightness(0.92); }
-.p25d-mid { mix-blend-mode: screen; opacity: 0.52; }
-.p25d-near { mix-blend-mode: screen; opacity: 0.58; }
+.p25d-far {
+ opacity: 0.88;
+ filter: saturate(1.16) brightness(1.06);
+ transition: filter 1.1s ease;
+}
 
+/* Plane 2: Precision counter-rotating celestial astrolabe rings */
+.p25d-astrolabe { inset: -4%; opacity: 0.82; }
+.p25d-ring-svg {
+ position: absolute; width: min(46vw, 560px); height: min(46vw, 560px);
+ filter: drop-shadow(0 0 14px rgba(138, 216, 255, 0.28));
+}
+.p25d-ring-left {
+ left: -11vw; top: 12vh;
+ animation: p25dSpinCW 48s linear infinite;
+}
+.p25d-ring-right {
+ right: -10vw; bottom: 6vh;
+ animation: p25dSpinCCW 58s linear infinite;
+}
+@keyframes p25dSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes p25dSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+/* Plane 3: Clean near-depth rising stardust motes along outer margins */
+.p25d-near-dust { inset: 0; }
+.p25d-orbs { position: absolute; inset: 0; overflow: hidden; }
+.p25d-orbs i {
+ position: absolute; top: 88%; width: 4.5px; height: 4.5px; border-radius: 50%;
+ background: #a8f4ff; box-shadow: 0 0 12px 2.5px rgba(154, 240, 255, 0.62);
+ opacity: 0; animation: p25dOrbRise 12s ease-in-out infinite;
+}
+.p25d-orbs i:nth-child(even) {
+ width: 3.5px; height: 3.5px; background: #ffc0df;
+ box-shadow: 0 0 11px 2px rgba(255, 178, 216, 0.58);
+}
+.p25d-orbs i:nth-child(1)  { left: 6%;  animation-duration: 11s; animation-delay: -1.4s; }
+.p25d-orbs i:nth-child(2)  { left: 13%; animation-duration: 14s; animation-delay: -5.2s; }
+.p25d-orbs i:nth-child(3)  { left: 20%; animation-duration: 12.5s; animation-delay: -8.6s; }
+.p25d-orbs i:nth-child(4)  { left: 80%; animation-duration: 13s; animation-delay: -2.8s; }
+.p25d-orbs i:nth-child(5)  { left: 86%; animation-duration: 10.5s; animation-delay: -6.4s; }
+.p25d-orbs i:nth-child(6)  { left: 93%; animation-duration: 15s; animation-delay: -9.7s; }
+.p25d-orbs i:nth-child(7)  { left: 9%;  animation-duration: 13.5s; animation-delay: -10.5s; }
+.p25d-orbs i:nth-child(8)  { left: 89%; animation-duration: 12s; animation-delay: -4.1s; }
+.p25d-orbs i:nth-child(9)  { left: 4%;  animation-duration: 16s; animation-delay: -7.5s; }
+.p25d-orbs i:nth-child(10) { left: 95%; animation-duration: 11.5s; animation-delay: -3.2s; }
+
+@keyframes p25dOrbRise {
+ 0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+ 18%  { opacity: 0.86; }
+ 55%  { transform: translate3d(20px, -44vh, 0) scale(1.15); opacity: 0.72; }
+ 100% { transform: translate3d(-14px, -90vh, 0) scale(0.6); opacity: 0; }
+}
+
+/* 5 Crisp staggered luminous shooting stars across content sky */
 .p25d-meteors { position: absolute; inset: 0; overflow: hidden; }
 .p25d-meteors i {
- position: absolute; display: block; height: 1.5px;
- background: linear-gradient(90deg, #ffffff, rgba(164, 240, 255, 0.72) 32%, transparent);
+ position: absolute; display: block; height: 1.6px;
+ background: linear-gradient(90deg, #ffffff, rgba(164, 244, 255, 0.85) 30%, rgba(255, 178, 216, 0.30) 68%, transparent);
  transform-origin: left center; opacity: 0;
- animation: comet 10s linear infinite;
+ animation: comet 9.5s linear infinite;
 }
-.p25d-meteors i:nth-child(1) { left: 72%; top: 18%; width: 15vw; animation-duration: 9.2s; animation-delay: -1.8s; }
-.p25d-meteors i:nth-child(2) { left: 28%; top: 38%; width: 12vw; animation-duration: 13.4s; animation-delay: -6.5s; }
-.p25d-meteors i:nth-child(3) { left: 86%; top: 62%; width: 14vw; animation-duration: 11.6s; animation-delay: -9.1s; }
+.p25d-meteors i::before {
+ content: ""; position: absolute; left: 0; top: -1.4px; width: 4px; height: 4px;
+ border-radius: 50%; background: #ffffff; box-shadow: 0 0 9px 2px #a6f2ff;
+}
+.p25d-meteors i:nth-child(1) { left: 74%; top: 15%; width: 16vw; animation-duration: 8.2s; animation-delay: -1.3s; }
+.p25d-meteors i:nth-child(2) { left: 26%; top: 30%; width: 13vw; animation-duration: 11.2s; animation-delay: -4.6s; }
+.p25d-meteors i:nth-child(3) { left: 88%; top: 50%; width: 15vw; animation-duration: 9.6s; animation-delay: -7.1s; }
+.p25d-meteors i:nth-child(4) { left: 20%; top: 68%; width: 14vw; animation-duration: 12.0s; animation-delay: -2.9s; }
+.p25d-meteors i:nth-child(5) { left: 66%; top: 80%; width: 13vw; animation-duration: 9.0s; animation-delay: -6.0s; }
 
-body.fx-paused .p25d-meteors i { animation-play-state: paused !important; }
+body.fx-paused :is(.p25d-meteors i, .p25d-orbs i, .p25d-ring-svg) { animation-play-state: paused !important; }
 @media (max-width: 768px) {
- .p25d-far { opacity: 0.52; }
- .p25d-mid { opacity: 0.34; }
- .p25d-near { opacity: 0.40; }
+ .p25d-far { opacity: 0.78; }
+ .p25d-ring-svg { width: 72vw; height: 72vw; opacity: 0.56; }
 }
 @media (prefers-reduced-motion: reduce) {
  .p25d-layer { transform: none !important; will-change: auto; }
- .p25d-meteors i, .shooting-star-2, .shooting-star-3 { animation: none !important; }
+ .p25d-meteors i, .p25d-orbs i, .p25d-ring-svg, .shooting-star-2, .shooting-star-3 { animation: none !important; }
 }

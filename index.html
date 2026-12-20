@@ -33,13 +33,13 @@
     <title>SherlockYzz · 折木柯南 | Software Engineering · Graphics · ACGN</title>
     <style>html,body{background:#080e26;color:#f1f5f9;margin:0}</style>
 
-    <link rel="stylesheet" href="assets/ultra-fx.css?v=v5">
+    <link rel="stylesheet" href="assets/ultra-fx.css?v=v53">
 
-    <link rel="stylesheet" href="assets/layout.css?v=v5">
+    <link rel="stylesheet" href="assets/layout.css?v=v53">
 
-    <link rel="stylesheet" href="assets/blue-hour.css?v=v5">
-    <script defer src="assets/webgl-cosmos-engine.js?v=v5"></script>
-    <script defer src="assets/home.js?v=v5"></script>
+    <link rel="stylesheet" href="assets/blue-hour.css?v=v53">
+    <script defer src="assets/webgl-cosmos-engine.js?v=v53"></script>
+    <script defer src="assets/home.js?v=v53"></script>
 </head>
 <body>
 
@@ -49,12 +49,28 @@
         <div class="shooting-star"></div>
         <div class="shooting-star shooting-star-2"></div>
         <div class="shooting-star shooting-star-3"></div>
-        <!-- 2.5D 多层滚动视差星海幕景（滚动至项目与内容区后柔和显现，不遮挡文字） -->
+        <!-- 2.5D 克制三层视差星海幕景（聚焦暮蓝极光星空 + 精密旋转星盘 + 流星星尘，零杂乱遮挡） -->
         <div class="parallax-25d-stage" id="parallax-25d-stage">
-            <div class="p25d-layer p25d-far" data-depth="0.06"><img src="assets/parallax/bg-far.webp" alt="" loading="lazy" width="1920" height="1080"></div>
-            <div class="p25d-layer p25d-mid" data-depth="0.16"><img src="assets/parallax/bg-mid.webp" alt="" loading="lazy" width="1920" height="1080"></div>
-            <div class="p25d-layer p25d-near" data-depth="0.28"><img src="assets/parallax/bg-near.webp" alt="" loading="lazy" width="1600" height="900"></div>
-            <div class="p25d-meteors"><i></i><i></i><i></i></div>
+            <div class="p25d-layer p25d-far" data-depth="0.08"><img src="assets/parallax/bg-far.webp" alt="" loading="lazy" width="1920" height="1080"></div>
+            <div class="p25d-layer p25d-astrolabe" data-depth="0.22">
+                <svg class="p25d-ring-svg p25d-ring-left" viewBox="0 0 500 500" fill="none">
+                    <circle cx="250" cy="250" r="224" stroke="#8ad8ff" stroke-opacity=".34" stroke-width="1.2" stroke-dasharray="18 14 3 14"/>
+                    <circle cx="250" cy="250" r="172" stroke="#ffabcb" stroke-opacity=".28" stroke-width="1" stroke-dasharray="6 11"/>
+                    <circle cx="250" cy="250" r="118" stroke="#c9b9ff" stroke-opacity=".18" stroke-width=".9" stroke-dasharray="2 9"/>
+                    <circle cx="474" cy="250" r="4.2" fill="#9ef6ff"/>
+                    <circle cx="78" cy="250" r="3.4" fill="#ffb8d9"/>
+                </svg>
+                <svg class="p25d-ring-svg p25d-ring-right" viewBox="0 0 500 500" fill="none">
+                    <circle cx="250" cy="250" r="230" stroke="#c9b9ff" stroke-opacity=".34" stroke-width="1.2" stroke-dasharray="22 14 4 14"/>
+                    <circle cx="250" cy="250" r="176" stroke="#8ad8ff" stroke-opacity=".28" stroke-width="1" stroke-dasharray="8 12"/>
+                    <circle cx="250" cy="20" r="4.2" fill="#ffb8d9"/>
+                    <circle cx="426" cy="250" r="3.4" fill="#a6f2ff"/>
+                </svg>
+            </div>
+            <div class="p25d-layer p25d-near-dust" data-depth="0.38">
+                <div class="p25d-orbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="p25d-meteors"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
     </div>
     <!-- WebGL2 超维 GPU 着色器宇宙画布 -->
@@ -89,7 +105,7 @@
                 <ellipse cx="19" cy="20" rx="21" ry="7" transform="rotate(-38 19 20)" fill="none" stroke="#ffb9d9" stroke-width="1.3"/>
                 <circle cx="33" cy="7" r="2.4" fill="#ffe2eb"/>
             </svg>
-            <span>SherlockYzz // 2026</span>
+            <span>SherlockYzz // 2027</span>
             <span class="brand-jp-badge">電脳二次元</span>
         </a>
 
@@ -941,11 +957,44 @@
                 </div>
 
                 <div class="tech-stack-grid">
-                    <!-- 01 // 编程语言与核心基础 -->
+                    <!-- 01 // AI 协同开发与智能体工程 -->
+                    <div class="tech-stack-card" style="--card-accent: #10b981;">
+                        <div>
+                            <div class="tech-card-header">
+                                <span class="tech-card-index">01 // AI-ASSISTED ENGINEERING</span>
+                                <span class="tech-card-badge">PRIMARY WORKFLOW</span>
+                            </div>
+                            <h3 class="tech-card-title">
+                                <span class="title-icon"><svg class="cyber-svg-icon icon-green" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><line x1="9" y1="17" x2="15" y2="17"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="12" cy="3" r="1"/><line x1="2" y1="13" x2="4" y2="13"/><line x1="20" y1="13" x2="22" y2="13"/></svg></span>
+                                <span>AI 开发与多模型协同工程</span>
+                            </h3>
+                            <div class="tech-list-group">
+                                <div class="tech-item-row">
+                                    <strong>多模型协同开发</strong>：日常工程开发主力依托 <strong>Codex（GPT 模型）</strong>、<strong>Antigravity（Gemini 模型）</strong> 与 <strong>Claude Code（Opus / Fable）</strong> 协同推进，按各自在逻辑推理、长上下文分析、多模态视觉与代码重构上的特长分工配合。
+                                </div>
+                                <div class="tech-item-row">
+                                    <strong>工程约束与验证闭环</strong>：在多文件工程中先梳理模块边界、接口契约与验收清单，为模型提供清晰聚焦的上下文；对产出代码坚持人工审读、语法校验与真实渲染联调，保证改动可控、可维护。
+                                </div>
+                                <div class="tech-item-row">
+                                    <strong>智能体与工作流编排</strong>：围绕 Antigravity Sidecar、Gemini 与 Dify 实践场景化 AI Agent，使用 JSON Schema 约束结构化决策与工具调用，并结合 RAG 完成知识库检索问答。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-pill-container">
+                            <span class="tech-mini-pill">Codex · GPT</span>
+                            <span class="tech-mini-pill">Antigravity · Gemini</span>
+                            <span class="tech-mini-pill">Claude Code · Opus / Fable</span>
+                            <span class="tech-mini-pill">AI Agent · MCP / Skills</span>
+                            <span class="tech-mini-pill">RAG · Dify</span>
+                            <span class="tech-mini-pill">JSON Schema</span>
+                        </div>
+                    </div>
+
+                    <!-- 02 // 编程语言与核心基础 -->
                     <div class="tech-stack-card" style="--card-accent: var(--cyan);">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">01 // LANGUAGES &amp; CS</span>
+                                <span class="tech-card-index">02 // LANGUAGES &amp; CS</span>
                                 <span class="tech-card-badge">CORE PRACTICE</span>
                             </div>
                             <h3 class="tech-card-title">
@@ -960,7 +1009,7 @@
                                     <strong>JavaScript / TypeScript</strong>：主力前端与跨端开发语言，覆盖 WebGL 交互、Electron 桌面应用与 PWA 工程。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>Python</strong>：用于 AI 智能体编排、本地 ONNX 推理服务、Pygame 工程及自动化数据处理脚本。
+                                    <strong>Python</strong>：用于 AI 智能体编排、自动化脚本、Pygame 工程及数据处理与服务端原型。
                                 </div>
                                 <div class="tech-item-row">
                                     <strong>Java</strong>：系统学习面向对象设计与工程规范，逐步向服务端架构延伸。
@@ -975,83 +1024,11 @@
                         </div>
                     </div>
 
-                    <!-- 02 // Web、桌面应用与工程协作 -->
-                    <div class="tech-stack-card" style="--card-accent: var(--violet);">
-                        <div>
-                            <div class="tech-card-header">
-                                <span class="tech-card-index">02 // WEB &amp; DESKTOP</span>
-                                <span class="tech-card-badge">ENGINEERING</span>
-                            </div>
-                            <h3 class="tech-card-title">
-                                <span class="title-icon"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="4.5" y1="7" x2="19.5" y2="7"/><line x1="4.5" y1="17" x2="19.5" y2="17"/></svg></span>
-                                <span>前后端、桌面端与工程工具</span>
-                            </h3>
-                            <div class="tech-list-group">
-                                <div class="tech-item-row">
-                                    <strong>前端与小程序</strong>：熟练使用 HTML5、CSS3、原生 ES Modules、Vue 及 uni-app / 微信小程序开发。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>桌面应用</strong>：基于 Electron 构建透明窗口、像素穿透、IPC 通信与 NSIS 双语安装程序。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>后端实践</strong>：使用 Node.js、Python HTTP/SSE 与基础 Spring 编写接口服务及状态管理。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>协作工具</strong>：日常使用 Git / Pull Request、GitHub Actions 自动化校验、PWA 缓存与 Linux 基础运维。
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tech-pill-container">
-                            <span class="tech-mini-pill">HTML5 / CSS3 · Vue</span>
-                            <span class="tech-mini-pill">uni-app · 小程序</span>
-                            <span class="tech-mini-pill">Electron · NSIS</span>
-                            <span class="tech-mini-pill">Node.js · Spring</span>
-                            <span class="tech-mini-pill">Git · GitHub Actions</span>
-                            <span class="tech-mini-pill">PWA</span>
-                        </div>
-                    </div>
-
-                    <!-- 03 // AI 智能体、推理与辅助工程 -->
-                    <div class="tech-stack-card" style="--card-accent: #10b981;">
-                        <div>
-                            <div class="tech-card-header">
-                                <span class="tech-card-index">03 // AI &amp; INFERENCE</span>
-                                <span class="tech-card-badge">APPLIED AI</span>
-                            </div>
-                            <h3 class="tech-card-title">
-                                <span class="title-icon"><svg class="cyber-svg-icon icon-green" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><line x1="9" y1="17" x2="15" y2="17"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="12" cy="3" r="1"/><line x1="2" y1="13" x2="4" y2="13"/><line x1="20" y1="13" x2="22" y2="13"/></svg></span>
-                                <span>AI 智能体、端侧推理与工程协同</span>
-                            </h3>
-                            <div class="tech-list-group">
-                                <div class="tech-item-row">
-                                    <strong>多模型协同开发</strong>：日常开发主力依托 <strong>Codex（GPT 模型）</strong>、<strong>Antigravity（Gemini 模型）</strong> 与 <strong>Claude Code（Opus / Fable）</strong> 协同推进，结合各自在算法推理、长上下文分析、视觉交互与代码重构上的侧重分工配合，覆盖方案设计、编码实现与定位排错。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>工程约束与验证闭环</strong>：在多文件工程中先梳理模块职责、接口契约与验收标准，为模型提供聚焦的上下文与可复现信息；对产出代码坚持人工审读、静态语法核对与真实环境联调测试，确保改动可控、可维护。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>智能体与编排实践</strong>：围绕 Antigravity Sidecar、Gemini 与 Dify 实践场景化智能体，使用 JSON Schema 约束结构化决策与评估输出，并完成云端/本地大模型与 RAG 检索问答的对比调研。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>端侧模型推理</strong>：在 Web 与本地工作站中集成 TensorFlow.js（WebGL）与 ONNX Runtime（WebGPU / WASM 及 Python 服务），实现离线音频扒谱、人声分离与乐谱识别，兼顾隐私与离线可用性。
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tech-pill-container">
-                            <span class="tech-mini-pill">Codex · GPT</span>
-                            <span class="tech-mini-pill">Antigravity · Gemini</span>
-                            <span class="tech-mini-pill">Claude Code · Opus / Fable</span>
-                            <span class="tech-mini-pill">AI Agent · JSON Schema</span>
-                            <span class="tech-mini-pill">RAG · Dify</span>
-                            <span class="tech-mini-pill">ONNX Runtime · TensorFlow.js</span>
-                        </div>
-                    </div>
-
-                    <!-- 04 // 三维图形、音视频与数字艺术创作 -->
+                    <!-- 03 // 三维图形、音视频与数字艺术创作 -->
                     <div class="tech-stack-card" style="--card-accent: var(--sakura);">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">04 // 3D GRAPHICS &amp; MEDIA</span>
+                                <span class="tech-card-index">03 // 3D GRAPHICS &amp; MEDIA</span>
                                 <span class="tech-card-badge">VISUAL &amp; AUDIO</span>
                             </div>
                             <h3 class="tech-card-title">
@@ -1080,6 +1057,42 @@
                             <span class="tech-mini-pill">Web Audio API</span>
                             <span class="tech-mini-pill">PR / AE · MAD</span>
                             <span class="tech-mini-pill">ComfyUI · LoRA</span>
+                        </div>
+                    </div>
+
+                    <!-- 04 // Web、桌面应用与工程协作 -->
+                    <div class="tech-stack-card" style="--card-accent: var(--violet);">
+                        <div>
+                            <div class="tech-card-header">
+                                <span class="tech-card-index">04 // WEB &amp; DESKTOP</span>
+                                <span class="tech-card-badge">ENGINEERING</span>
+                            </div>
+                            <h3 class="tech-card-title">
+                                <span class="title-icon"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="4.5" y1="7" x2="19.5" y2="7"/><line x1="4.5" y1="17" x2="19.5" y2="17"/></svg></span>
+                                <span>前后端、桌面端与工程工具</span>
+                            </h3>
+                            <div class="tech-list-group">
+                                <div class="tech-item-row">
+                                    <strong>前端与小程序</strong>：熟练使用 HTML5、CSS3、原生 ES Modules、Vue 及 uni-app / 微信小程序开发。
+                                </div>
+                                <div class="tech-item-row">
+                                    <strong>桌面应用</strong>：基于 Electron 构建透明窗口、像素穿透、IPC 通信与 NSIS 双语安装程序。
+                                </div>
+                                <div class="tech-item-row">
+                                    <strong>后端实践</strong>：使用 Node.js、Python HTTP/SSE 与基础 Spring 编写接口服务及状态管理。
+                                </div>
+                                <div class="tech-item-row">
+                                    <strong>协作工具</strong>：日常使用 Git / Pull Request、GitHub Actions 自动化校验、PWA 缓存与 Linux 基础运维。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-pill-container">
+                            <span class="tech-mini-pill">HTML5 / CSS3 · Vue</span>
+                            <span class="tech-mini-pill">uni-app · 小程序</span>
+                            <span class="tech-mini-pill">Electron · NSIS</span>
+                            <span class="tech-mini-pill">Node.js · Spring</span>
+                            <span class="tech-mini-pill">Git · GitHub Actions</span>
+                            <span class="tech-mini-pill">PWA</span>
                         </div>
                     </div>
                 </div>

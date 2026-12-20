@@ -2879,6 +2879,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#aemeath') switchV
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const id = entry.target.id;
+                    document.body.dataset.chapter = id;
                     railLinks.forEach(a => a.classList.toggle('is-active', a.dataset.rail === id));
                     hudNavLinks.forEach(a => a.classList.toggle('is-active', a.dataset.rail === id));
                 }
@@ -3029,44 +3030,71 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#aemeath') switchV
         });
     }
 
-    // 2.5D 多平面滚动 + 细微指针视差驱动（仅在滚动至项目/内容区且开启动效时运行）
+    // 2.5D 真透明四层滚动 + 3D 镜头微倾 + 丝滑惯性阻尼（Lerp）驱动
     const p25dStage = document.getElementById('parallax-25d-stage');
     if (p25dStage && !prefersReduced) {
         const layers = Array.from(p25dStage.querySelectorAll('.p25d-layer')).map(el => ({
             el,
-            depth: parseFloat(el.dataset.depth || '0.1')
+            depth: parseFloat(el.dataset.depth || '0.1'),
+            isNear: el.classList.contains('p25d-near-dust'),
+            isMid: el.classList.contains('p25d-astrolabe')
         }));
-        let pMouseX = 0, pMouseY = 0;
-        let curScrollNorm = 0;
+        let targetMouseX = 0, targetMouseY = 0;
+        let curMouseX = 0, curMouseY = 0;
+        let targetScroll = 0, curScroll = 0;
         let pRaf = 0;
 
-        const applyParallax = () => {
+        const readScrollNorm = () => {
+            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            return Math.min(1, Math.max(0, window.scrollY / maxS));
+        };
+
+        const tickParallax = () => {
             pRaf = 0;
             if (document.hidden || document.body.classList.contains('fx-paused')) return;
-            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            curScrollNorm = Math.min(1, Math.max(0, window.scrollY / maxS));
-            for (const { el, depth } of layers) {
-                const ty = (0.5 - curScrollNorm) * depth * 220;
-                const tx = canHoverFine ? (-pMouseX * depth * 46) : 0;
-                const py = canHoverFine ? (-pMouseY * depth * 28) : 0;
-                const sc = 1.06 + curScrollNorm * depth * 0.14;
-                el.style.transform = `translate3d(${tx.toFixed(1)}px, ${(ty + py).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            targetScroll = readScrollNorm();
+            const ease = 0.09;
+            curScroll += (targetScroll - curScroll) * ease;
+            curMouseX += (targetMouseX - curMouseX) * ease;
+            curMouseY += (targetMouseY - curMouseY) * ease;
+
+            for (const { el, depth, isNear, isMid } of layers) {
+                const ty = (0.45 - curScroll) * depth * 360;
+                const tx = canHoverFine ? (-curMouseX * depth * 125) : 0;
+                const py = canHoverFine ? (-curMouseY * depth * 72) : 0;
+                const sc = 1.08 + curScroll * depth * 0.22;
+                const rotY = canHoverFine ? (curMouseX * depth * (isNear ? 7.5 : isMid ? 4.8 : 2.0)) : 0;
+                const rotX = canHoverFine ? (-curMouseY * depth * (isNear ? 5.2 : isMid ? 3.2 : 1.4)) : 0;
+                const rotZ = isNear ? ((curScroll - 0.5) * 2.2) : 0;
+                el.style.transform =
+                    `translate3d(${tx.toFixed(1)}px, ${(ty + py).toFixed(1)}px, 0) ` +
+                    `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) ` +
+                    `scale(${sc.toFixed(4)})`;
+            }
+
+            const settled =
+                Math.abs(targetScroll - curScroll) < 0.0004 &&
+                Math.abs(targetMouseX - curMouseX) < 0.0008 &&
+                Math.abs(targetMouseY - curMouseY) < 0.0008;
+            if (!settled && document.body.classList.contains('scrolled-past-hero')) {
+                pRaf = requestAnimationFrame(tickParallax);
             }
         };
-        const queueParallax = () => {
-            if (!pRaf && document.body.classList.contains('scrolled-past-hero')) {
-                pRaf = requestAnimationFrame(applyParallax);
-            }
+
+        const wakeParallax = () => {
+            targetScroll = readScrollNorm();
+            if (!pRaf) pRaf = requestAnimationFrame(tickParallax);
         };
-        window.addEventListener('scroll', queueParallax, { passive: true });
+        window.addEventListener('scroll', wakeParallax, { passive: true });
         if (canHoverFine) {
             window.addEventListener('pointermove', (e) => {
-                pMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-                pMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-                queueParallax();
+                targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+                targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+                if (document.body.classList.contains('scrolled-past-hero')) wakeParallax();
             }, { passive: true });
         }
-        applyParallax();
+        curScroll = targetScroll = readScrollNorm();
+        tickParallax();
     }
 })();
 
