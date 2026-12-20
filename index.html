@@ -33,13 +33,13 @@
     <title>SherlockYzz · 折木柯南 | Software Engineering · Graphics · ACGN</title>
     <style>html,body{background:#080e26;color:#f1f5f9;margin:0}</style>
 
-    <link rel="stylesheet" href="assets/ultra-fx.css?v=v4">
+    <link rel="stylesheet" href="assets/ultra-fx.css?v=v5">
 
-    <link rel="stylesheet" href="assets/layout.css?v=v4">
+    <link rel="stylesheet" href="assets/layout.css?v=v5">
 
-    <link rel="stylesheet" href="assets/blue-hour.css?v=v4">
-    <script defer src="assets/webgl-cosmos-engine.js?v=v4"></script>
-    <script defer src="assets/home.js?v=v4"></script>
+    <link rel="stylesheet" href="assets/blue-hour.css?v=v5">
+    <script defer src="assets/webgl-cosmos-engine.js?v=v5"></script>
+    <script defer src="assets/home.js?v=v5"></script>
 </head>
 <body>
 
@@ -47,6 +47,15 @@
 
         <div class="starlight"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="shooting-star"></div>
+        <div class="shooting-star shooting-star-2"></div>
+        <div class="shooting-star shooting-star-3"></div>
+        <!-- 2.5D 多层滚动视差星海幕景（滚动至项目与内容区后柔和显现，不遮挡文字） -->
+        <div class="parallax-25d-stage" id="parallax-25d-stage">
+            <div class="p25d-layer p25d-far" data-depth="0.06"><img src="assets/parallax/bg-far.webp" alt="" loading="lazy" width="1920" height="1080"></div>
+            <div class="p25d-layer p25d-mid" data-depth="0.16"><img src="assets/parallax/bg-mid.webp" alt="" loading="lazy" width="1920" height="1080"></div>
+            <div class="p25d-layer p25d-near" data-depth="0.28"><img src="assets/parallax/bg-near.webp" alt="" loading="lazy" width="1600" height="900"></div>
+            <div class="p25d-meteors"><i></i><i></i><i></i></div>
+        </div>
     </div>
     <!-- WebGL2 超维 GPU 着色器宇宙画布 -->
     <canvas id="webgl-stage" aria-hidden="true"></canvas>

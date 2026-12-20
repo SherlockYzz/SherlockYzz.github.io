@@ -1305,7 +1305,7 @@ function prepareArt() {
     if (echoLayer.firstElementChild || document.getElementById('echo-src')) return;
     const script = document.createElement('script');
     script.id = 'echo-src';
-    script.src = 'assets/aemeath-art.js?v=v4';
+    script.src = 'assets/aemeath-art.js?v=v5';
     script.onerror = () => script.remove();
     document.head.append(script);
 }
@@ -1365,7 +1365,7 @@ inkToggle.addEventListener('click',()=>{
     inkToggle.setAttribute('aria-pressed',String(wire));
     if(!wire) {
         for(const a of echoLayer.querySelector('svg')?.getAnimations({subtree:true}) || []) {
-            if(a.effect?.getTiming?.().duration===14000) a.currentTime=14000;
+            if(a.effect?.getTiming?.().duration===5200) a.currentTime=5200;
         }
     }
     inkToggle.textContent=wire?'✦　返回彩色':'⟨ / ⟩　查看线稿';
@@ -3027,6 +3027,46 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#aemeath') switchV
         document.addEventListener('mouseleave', () => {
             cursorRing.style.opacity = '0';
         });
+    }
+
+    // 2.5D 多平面滚动 + 细微指针视差驱动（仅在滚动至项目/内容区且开启动效时运行）
+    const p25dStage = document.getElementById('parallax-25d-stage');
+    if (p25dStage && !prefersReduced) {
+        const layers = Array.from(p25dStage.querySelectorAll('.p25d-layer')).map(el => ({
+            el,
+            depth: parseFloat(el.dataset.depth || '0.1')
+        }));
+        let pMouseX = 0, pMouseY = 0;
+        let curScrollNorm = 0;
+        let pRaf = 0;
+
+        const applyParallax = () => {
+            pRaf = 0;
+            if (document.hidden || document.body.classList.contains('fx-paused')) return;
+            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            curScrollNorm = Math.min(1, Math.max(0, window.scrollY / maxS));
+            for (const { el, depth } of layers) {
+                const ty = (0.5 - curScrollNorm) * depth * 220;
+                const tx = canHoverFine ? (-pMouseX * depth * 46) : 0;
+                const py = canHoverFine ? (-pMouseY * depth * 28) : 0;
+                const sc = 1.06 + curScrollNorm * depth * 0.14;
+                el.style.transform = `translate3d(${tx.toFixed(1)}px, ${(ty + py).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            }
+        };
+        const queueParallax = () => {
+            if (!pRaf && document.body.classList.contains('scrolled-past-hero')) {
+                pRaf = requestAnimationFrame(applyParallax);
+            }
+        };
+        window.addEventListener('scroll', queueParallax, { passive: true });
+        if (canHoverFine) {
+            window.addEventListener('pointermove', (e) => {
+                pMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+                pMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+                queueParallax();
+            }, { passive: true });
+        }
+        applyParallax();
     }
 })();
 
