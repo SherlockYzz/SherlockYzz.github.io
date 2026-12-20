@@ -19,9 +19,9 @@ updateClock();
 
 // ================= 2. 终端打字机轮播效果 =================
 const typewriterPhrases = [
-    "按 1 到 6 换个风景，按 ~ 打开终端。",
-    "studying: C++ & Data Structures | exploring: AIGC & ComfyUI",
-    "welcome: \"你好，欢迎来坐坐。\""
+    "按 1–6 切换三维场景，拖动旋转 / 长按聚能，按 ~ 打开终端。",
+    "focus: Software Engineering · AI Agents · Three.js / WebGL · Graphics",
+    "「我们生而眺望，自星海尽处回响。」  // El Psy Congroo."
 ];
 let phraseIdx = 0;
 let charIdx = 0;
@@ -29,6 +29,10 @@ let isDeleting = false;
 const twTarget = document.getElementById('typewriter-target');
 
 function typeLoop() {
+    if (document.hidden) {
+        setTimeout(typeLoop, 1000);
+        return;
+    }
     const currentPhrase = typewriterPhrases[phraseIdx];
     if (isDeleting) {
         twTarget.textContent = currentPhrase.substring(0, charIdx - 1);
@@ -296,7 +300,7 @@ const PET_CHARACTERS = {
             "「巧克力螺卷，该从哪头吃呢？」",
             "「此时此刻，你是最幸福的人吗？」",
             "「主上，若曦一直在呢~」",
-            "「代码写累了吗？揉揉肩~」"
+            "「星海很深，但代码会替我们点亮坐标。」"
         ]
     }
 };
@@ -493,6 +497,10 @@ class WebSpritePetEngine {
     }
 
     step(now) {
+        if (document.hidden) {
+            this.state.lastTick = now;
+            return;
+        }
         const dt = Math.min(now - this.state.lastTick, 100);
         this.state.lastTick = now;
 
@@ -934,7 +942,7 @@ const terminalCommands = {
         appendTermLine('  skills       - Display core technical capabilities');
         appendTermLine('  exploring    - View research focuses and future pathways');
         appendTermLine('  about        - About SherlockYzz (interests, life & creed)');
-        appendTermLine('  mode <0-4>   - Change 3D background mode (0:Core, 1:Grid, 2:Ribbon, 3:Matrix, 4:Sakura)');
+        appendTermLine('  mode <0-5>   - Switch 3D scene (0:Core, 1:Grid, 2:Knot, 3:Matrix, 4:Warp, 5:Aemeath)');
         appendTermLine('  sound        - Toggle ambient Web Audio synthesizer');
         appendTermLine('  stats        - Show browser telemetry & FPS');
         appendTermLine('  contact      - Display communication endpoints');
@@ -942,10 +950,10 @@ const terminalCommands = {
         appendTermLine('  exit         - Close this terminal modal');
     },
     anime: () => {
-        appendTermLine('  (\\__/)   CYBER ANIME ENGINE ACTIVATED', 'sakura');
-        appendTermLine('  (>.<)    Live2D Cubism SDK 5.0 Interpolation: OK', 'sakura');
-        appendTermLine('  c(\")(\")  Neural Voice Synthesis (TTS): ONLINE', 'sakura');
-        appendTermLine('「剪动画时，我最喜欢画面和鼓点刚好对上的那一刻。」', 'cyan');
+        appendTermLine('  (\\__/)   CYBER ANIME & GRAPHICS PROFILE', 'sakura');
+        appendTermLine('  (>.<)    ACGN 300+ · Hyouka / Steins;Gate / Frieren / K-ON!', 'sakura');
+        appendTermLine('  c(\")(\")  Rendering: Live2D Cubism · Three.js VRM · 73f Sprite', 'sakura');
+        appendTermLine('「在推理的伏线与帧间节奏里，留住打动人心的瞬间。」', 'cyan');
     },
     sakura: () => {
         triggerSenbonzakuraBurst();
@@ -961,39 +969,42 @@ const terminalCommands = {
         terminalCommands.waifu();
     },
     about: () => {
-        appendTermLine('SherlockYzz (折木柯南) // 河南大学(HENU)软件学院在读', 'cyan');
-        appendTermLine('Learning about AI agents, multimodal models, Canvas and Web Audio.');
-        appendTermLine('Interests: ACGN, Bamboo Flute, Violin, Table Tennis, Swimming, Poetry & Deduction.', 'sakura');
-        appendTermLine('Favorite lines: \"风起于青萍之末，浪积累于波澜之间。人间总有一两风，填我十万八千梦。\"', 'gold');
+        appendTermLine('SherlockYzz (折木柯南) // 河南大学软件学院在读', 'cyan');
+        appendTermLine('Focus: AI Agents, Software Engineering, Computer Graphics & Web 3D Interaction.');
+        appendTermLine('Interests: ACGN (300+), Classical Poetry & Deduction, Bamboo Flute, Violin, MAD, Table Tennis & Swimming.', 'sakura');
+        appendTermLine('「我们生而眺望，自星海尽处回响。」  El Psy Congroo.', 'gold');
     },
     exploring: () => {
-        appendTermLine('[Pathways & Exploration]:', 'gold');
-        appendTermLine('  1. AI & Generative Pipelines (AIGC, Open-source Models, Attention Mechanisms)', 'cyan');
-        appendTermLine('  2. Open Source & Project Engineering (Modular Architecture & Git Flow)', 'green');
-        appendTermLine('  3. Multimodal AI & Scientific Foundations (ML/DL Mathematical Bases)', 'cyan');
-        appendTermLine('  4. Creative Tech (AI Manga Pipelines, Multimodal Dev, Game Dev, HCI)', 'sakura');
+        appendTermLine('[Currently Learning & Exploration]:', 'gold');
+        appendTermLine('  1. CS Foundations (Algorithms & Data Structures, OS, Computer Networks)', 'cyan');
+        appendTermLine('  2. ML / DL & Multimodal AI (Math Foundations, Diffusion & Attention)', 'green');
+        appendTermLine('  3. Computer Graphics (WebGL2/GLSL, Three.js, Blender PBR, Real-time Opt)', 'cyan');
+        appendTermLine('  4. AI Agents & Creative Tech (AI Manga Pipeline, Indie Game Dev, HCI)', 'sakura');
     },
     projects: () => {
-        appendTermLine('1. AI Anime Desktop Pet v8.1.0 (Live2D + 3D VRM + 73f Sprite + 10 Games)', 'sakura');
-        appendTermLine('2. QuYin 3D Instrument Workshop V10.0 (8 PBR Instruments · 264 Samples · Offline AI Audio-to-MIDI)', 'cyan');
-        appendTermLine('3. Tianqing Nihuo v10.0.0 (Three.js 3D Porcelain · 3D Pottery · XERJ Selected)', 'green');
-        appendTermLine('4. Cyber-Hajimi Bilibili Agent v2.2.0 (Antigravity Sidecar · JSON Schema · WBI)', 'cyan');
-        appendTermLine('5. HENU Final Review Knowledge Base (Open Source Co-Build)', 'gold');
-        appendTermLine('6. Plants vs. Zombies Clean Architecture (59 Plants · 51 Levels) [Open Source]', 'green');
-        appendTermLine('7. Mid-Autumn Celebration (Pixel Art & Dynamic Canvas FX) [Private Archive]', 'dim');
-        appendTermLine('8. Kaifeng Government & Tourism Private Enterprise AI [Private Architecture]', 'dim');
-        appendTermLine('9. Differential Equations Theoretical Methodology Archive [Private Archive]', 'dim');
+        appendTermLine('01. AI Anime Desktop Pet v8.1.0 (Electron · Live2D + Three.js VRM + 73f Sprite · JS Worker)', 'sakura');
+        appendTermLine('02. Tianqing Nihuo v10.0.0 (Three.js 3D Porcelain · Blender PBR · Live Pottery · XERJ)', 'green');
+        appendTermLine('03. QuYin 3D Instrument Workshop V10.0 (8 PBR · 6 Halls · 143 Anchors / 264 Samples · AI MIR)', 'cyan');
+        appendTermLine('04. Cyber-Hajimi Bilibili Agent v2.2.0 (Antigravity Sidecar · REST/SSE · JSON Schema · WBI)', 'cyan');
+        appendTermLine('05. HENU Final Review (Co-maintained · Upstream: jry21223/HENU-Final-Review · 47 Courses)', 'gold');
+        appendTermLine('06. Plants vs. Zombies Clean Architecture (Python/Pygame · DIP · JSON Data-Driven) [Private Project]', 'dim');
+        appendTermLine('07. Huaxia Suishi Festivals (C++17 Pixels · Canvas 2D Particles · Web Audio) [Private Archive]', 'dim');
+        appendTermLine('08. Kaifeng Scenic Mini-Program (Map/Route Testing · Dify Cloud/Local RAG Eval) [Team Private]', 'dim');
+        appendTermLine('09. ODE Study Notes (LaTeX · Offline MathJax · Proofs & Operator Method) [Private Archive]', 'dim');
+        appendTermLine('10. 3D Interactive Portfolio (Per-Scene WebGL2 Worker · Torus Knots · Range BGM) [Live]', 'sakura');
     },
     skills: () => {
-        appendTermLine('[AI & Agents]  : Autonomous Agents, Tool Calling, RAG, Prompt Architecture', 'cyan');
-        appendTermLine('[3D & Visuals] : Live2D Cubism, WebGL, Three.js, Canvas Math, Web Audio', 'sakura');
-        appendTermLine('[Languages]    : TypeScript, JavaScript, Python, C/C++, Node.js, Modern CSS', 'cyan');
-        appendTermLine('[Engineering]  : GitHub Actions CI/CD, Git Flow, Linux Admin, Shell', 'green');
+        appendTermLine('[Languages]    : C / C++, JavaScript / TypeScript, Python, Java', 'cyan');
+        appendTermLine('[3D & Visuals] : Three.js, WebGL / GLSL, Blender PBR, Live2D, VRM, Web Audio', 'sakura');
+        appendTermLine('[AI & Data]    : AI Agent, RAG, ONNX Runtime, TensorFlow.js, JSON Schema', 'cyan');
+        appendTermLine('[Web & Tools]  : HTML5/CSS3, Vue, uni-app, Electron, Node.js, Spring, Git/Actions, PWA', 'green');
     },
     stats: () => {
+        const liveFps = fpsEl ? fpsEl.textContent : '60.0';
+        const engineTag = window.__WEBGL_COSMOS__?.active ? (window.__WEBGL_COSMOS__.threaded ? 'WebGL2 Worker' : 'WebGL2 Main') : 'Canvas 2D';
         appendTermLine(`Resolution : ${window.innerWidth} x ${window.innerHeight} (DPR: ${window.devicePixelRatio})`, 'dim');
-        appendTermLine(`Telemetry  : 60.0 FPS · Audio Context: ${audioCtx ? audioCtx.state : 'off'}`, 'cyan');
-        appendTermLine(`Active Mode: ${currentMode} · Companion Sync: 99.8%`, 'sakura');
+        appendTermLine(`Telemetry  : ${liveFps} FPS · Renderer: ${engineTag} · AudioContext: ${audioCtx ? audioCtx.state : 'idle'}`, 'cyan');
+        appendTermLine(`Active Mode: ${currentMode} · Companion: ${petEngine.currentCharId}`, 'sakura');
     },
     sound: () => {
         toggleAmbientAudio();
@@ -1050,7 +1061,7 @@ termInput.addEventListener('keydown', (e) => {
     }
 });
 
-        // ================= 6. 3D 多模式动力学天花板级视效引擎 (粒子+樱花常驻共生、超新星引力核爆、光刃流体) =================
+// ================= 6. 3D 多模式动力学视效引擎 (粒子与樱花共生、引力聚能、光刃流体) =================
 const canvas = document.getElementById('viewport-canvas');
 const ctx = canvas.getContext('2d');
 const fxCanvas = document.getElementById('fx-canvas');
@@ -1103,12 +1114,11 @@ const coordsEl = document.getElementById('telemetry-coords');
 const fpsEl = document.getElementById('telemetry-fps');
 let frameCounter = 0, lastFpsUpdate = performance.now();
 
-// 原生 Web Audio 高能科幻冲击波/引力音效发生器 (0加载负担)
+// 原生 Web Audio 互动音效发生器（仅在用户主动启用音频且 AudioContext 运行时触发，与场景切换完全解耦）
 function playSciFiAudio(freq, duration, type = 'sine', isBoom = false) {
+    if (!isAudioPlaying || !audioCtx || audioCtx.state !== 'running') return;
     try {
-        initAudio();
         const actx = audioCtx;
-        if (!actx || actx.state === 'suspended') return;
         const osc = actx.createOscillator();
         const gain = actx.createGain();
         osc.type = type;
@@ -1138,7 +1148,7 @@ function playSciFiAudio(freq, duration, type = 'sine', isBoom = false) {
 const stageEl = document.getElementById('scene-stage');
 // Torus knots. Precompute the parametric curve, surface normal N and T × N.
 const knotSwitch = document.getElementById('knot-switch');
-const windings = [[2,3],[2,5],[3,4]];
+const windings = [[2,3],[2,5],[3,4],[3,5]];
 let windingIndex = 0;
 function sampleKnot([p,q]) {
     const count = 48 * q, points = [], arcs = [];
@@ -1259,14 +1269,14 @@ function renderKnot(ctx,cx,cy,span,t,bass) {
         }
     }
     ctx.globalCompositeOperation='lighter';
-    // Three points move continuously along the same parametric path.
-    for(let k=0;k<3;k++){
-        const index=((head+k/3)%1)*count, a=A[Math.floor(index)], b=A[Math.floor(index)+1], f=index%1;
+    // Five flowing luminous beads move continuously along the parametric torus-knot path.
+    for(let k=0;k<5;k++){
+        const index=((head+k/5)%1)*count, a=A[Math.floor(index)], b=A[Math.floor(index)+1], f=index%1;
         const x=a.px+f*(b.px-a.px),y=a.py+f*(b.py-a.py);
-        const r=k?2.7:4.2;
-        ctx.globalAlpha=.84+.052*a.depth;
+        const r=k===0?4.3:(k%2?2.9:2.2);
+        ctx.globalAlpha=.86+.052*a.depth;
         const glow=ctx.createRadialGradient(x,y,0,x,y,r*5);
-        glow.addColorStop(0,'#fffbe6');glow.addColorStop(.24,k?'#69ffff95':'#ffa46eb0');glow.addColorStop(1,'#554aff00');
+        glow.addColorStop(0,'#fffbe6');glow.addColorStop(.24,k===0?'#ffa46eb0':(k%2?'#69ffff95':'#ff9ad890'));glow.addColorStop(1,'#554aff00');
         ctx.fillStyle=glow;ctx.fillRect(x-r*5,y-r*5,r*10,r*10);
         ctx.fillStyle='#fff';
         ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
@@ -1294,7 +1304,7 @@ function prepareArt() {
     if (echoLayer.firstElementChild || document.getElementById('echo-src')) return;
     const script = document.createElement('script');
     script.id = 'echo-src';
-    script.src = 'assets/aemeath-art.js?v=notes6';
+    script.src = 'assets/aemeath-art.js?v=v4';
     script.onerror = () => script.remove();
     document.head.append(script);
 }
@@ -1354,7 +1364,7 @@ inkToggle.addEventListener('click',()=>{
     inkToggle.setAttribute('aria-pressed',String(wire));
     if(!wire) {
         for(const a of echoLayer.querySelector('svg')?.getAnimations({subtree:true}) || []) {
-            if(a.effect.getTiming().duration===15000) a.currentTime=4800;
+            if(a.effect?.getTiming?.().duration===14000) a.currentTime=14000;
         }
     }
     inkToggle.textContent=wire?'✦　返回彩色':'⟨ / ⟩　查看线稿';
@@ -1364,7 +1374,10 @@ replayKey.addEventListener('click',()=>{
     echoLayer.classList.remove('is-source');
     inkToggle.textContent='⟨ / ⟩　查看线稿';
     inkToggle.setAttribute('aria-pressed','false');
-    for(const a of echoLayer.querySelector('svg')?.getAnimations({subtree:true}) || [])a.currentTime=0;
+    for(const a of echoLayer.querySelector('svg')?.getAnimations({subtree:true}) || []){
+        a.currentTime=0;
+        if(a.playState!=='running') a.play();
+    }
 });
 function endOrbit() {
     isPointerDown=canDragOrbit=movedOrbit=false;
@@ -1656,7 +1669,7 @@ function spawnBlastSparks(x, y, count = 36, isSuper = false) {
 // 鼠标按下：触发点击冲击波，并开启引力坍缩蓄力 + 背景 3D 拖拽旋转
 window.addEventListener('pointerdown', (e) => {
     if(!e.isPrimary || e.button!==0 || gestureId!==null || document.body.classList.contains('fx-paused')) return;
-    canDragOrbit = !(e.target && e.target.closest && e.target.closest('button, a, input, .hero-capsule-music-box, .music-card-modal, .anime-companion-widget, .terminal-modal, .arcade-modal, .bento-card, .tech-stack-card'));
+    canDragOrbit = !(e.target && e.target.closest && e.target.closest('button, a, input, summary, details, .hero-capsule-music-box, .music-card-modal, .anime-companion-widget, .terminal-modal, .arcade-modal, .bento-card, .tech-stack-card'));
     if(!canDragOrbit || (e.pointerType==='touch' && !stageEl.contains(e.target))) return;
     gestureId=e.pointerId;
     isPointerDown=true; movedOrbit=false;
@@ -1801,8 +1814,9 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
-// ---------- 1. 量子引力粒子云模型 (Core Particles) ----------
-const CORE_PARTICLE_COUNT = 650;
+// ---------- 1. 量子引力粒子云模型 (Core Particles · 设备自适应密度) ----------
+const isAdaptiveCompact = (typeof window !== 'undefined' && window.innerWidth <= 768) || (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+const CORE_PARTICLE_COUNT = isAdaptiveCompact ? 380 : 650;
 const coreParticles = [];
 for (let i = 0; i < CORE_PARTICLE_COUNT; i++) {
     const theta = Math.random() * Math.PI * 2;
@@ -1823,16 +1837,20 @@ for (let i = 0; i < CORE_PARTICLE_COUNT; i++) {
     });
 }
 
-// ---------- 2. 矩阵数字雨模型 ----------
+// ---------- 2. 矩阵数字雨模型 (双层景深 + 鼠标扰动) ----------
 const matrixCols = Math.floor(window.innerWidth / 20) + 10;
 const matrixDrops = [];
+const matrixFarDrops = [];
 for (let i = 0; i < matrixCols; i++) {
     matrixDrops[i] = Math.floor(Math.random() * -50);
+    matrixFarDrops[i] = Math.floor(Math.random() * -40);
 }
 window.addEventListener('resize',()=>{
     const columns=Math.ceil(innerWidth/20)+10;
     while(matrixDrops.length<columns)matrixDrops.push(Math.floor(Math.random()*-50));
+    while(matrixFarDrops.length<columns)matrixFarDrops.push(Math.floor(Math.random()*-40));
     matrixDrops.length=columns;
+    matrixFarDrops.length=columns;
     if(bgPauseReasons.size>0)mainRenderLoop(performance.now(),true);
 });
 const matrixChars = Array.from('0123456789ABCDEFSHERLOCKAGENT01アイウエオカキクケコサシスセソタチツテト🌸✨⚡');
@@ -1901,7 +1919,7 @@ const sakuraSprites = (() => {
     });
 })();
 
-const SAKURA_COUNT = (typeof window !== 'undefined' && window.innerWidth <= 768) ? 75 : 150;
+const SAKURA_COUNT = isAdaptiveCompact ? 70 : 145;
 const sakuraPetals = [];
 for (let i = 0; i < SAKURA_COUNT; i++) {
     const layerRoll = Math.random();
@@ -2365,25 +2383,52 @@ function mainRenderLoop(now,still=false) {
         renderKnot(ctx,cx,cy,span,t,audioBassEnergy);
     }
 
-    // ================= 模式 3: 矩阵数字雨 (带 3D 摄像机倾角与景深联动) =================
+    // ================= 模式 3: 矩阵数字雨 (双层景深 + 3D 视差倾角 + 鼠标气动扰动) =================
     else if (currentMode === 3) {
         if (!hasWebGLCosmos) {
             ctx.fillStyle = 'rgba(3, 4, 8, 0.14)';
             ctx.fillRect(0, 0, width, height);
         }
-        ctx.font = '13px JetBrains Mono, monospace';
+        // Far depth layer: smaller, slower, glacier-cyan ambient stream
         ctx.save();
-        ctx.translate(Math.sin(rotY) * 78, -(rotX - 0.15) * 75);
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.translate(Math.sin(rotY) * 32, -(rotX - 0.15) * 30);
+        for (let i = 0; i < matrixFarDrops.length; i += 2) {
+            const char = matrixChars[(Math.floor(t * 20) + i * 7) % matrixChars.length];
+            const fx = i * 22 + 9;
+            const fy = matrixFarDrops[i] * 17;
+            ctx.fillStyle = 'rgba(116, 218, 255, 0.28)';
+            ctx.fillText(char, fx, fy);
+            if (fy > height && Math.random() > 0.985) matrixFarDrops[i] = -6;
+            matrixFarDrops[i] += dtRatio * 0.24;
+        }
+        ctx.restore();
+
+        // Near crisp layer with smooth pointer repulsion & sakura/cyan spark
+        ctx.save();
+        ctx.font = '13px JetBrains Mono, monospace';
+        const ox = Math.sin(rotY) * 78;
+        const oy = -(rotX - 0.15) * 75;
+        ctx.translate(ox, oy);
         for (let i = 0; i < matrixDrops.length; i++) {
             const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-            const x = i * 22;
+            let x = i * 22;
             const y = matrixDrops[i] * 20;
-            ctx.fillStyle = '#ffffff';
+            const dx = (x + ox) - mouseX;
+            const dy = (y + oy) - mouseY;
+            const dist = Math.hypot(dx, dy);
+            let nearMouse = false;
+            if (dist < 145 && dist > 1) {
+                const push = (1 - dist / 145) * 24;
+                x += (dx / dist) * push;
+                nearMouse = true;
+            }
+            ctx.fillStyle = nearMouse ? '#ffd4ec' : '#ffffff';
             ctx.fillText(char, x, y);
-            ctx.fillStyle = 'rgba(90, 255, 208, 0.58)';
+            ctx.fillStyle = nearMouse ? 'rgba(130, 245, 255, 0.85)' : 'rgba(90, 255, 208, 0.58)';
             ctx.fillText(char, x, y - 20);
             if (y > height && Math.random() > 0.975) matrixDrops[i] = 0;
-            matrixDrops[i] += dtRatio * .47;
+            matrixDrops[i] += dtRatio * (nearMouse ? 0.68 : 0.47);
         }
         ctx.restore();
     }
@@ -3081,7 +3126,7 @@ const capsuleMiniNext = document.getElementById('capsule-mini-next');
 const capsuleWavesTrigger = document.getElementById('capsule-waves-trigger');
 const capsuleDiscIcon = document.getElementById('capsule-disc-icon');
 
-// 工业级全套赛博微拟态 SVG 音频控制微标
+// 矢量 SVG 音频控制微标
 const CYBER_SVG_PLAY = '<svg class="cyber-svg-icon" viewBox="0 0 24 24"><polygon points="6 4 18 12 6 20 6 4"/></svg>';
 const CYBER_SVG_PAUSE = '<svg class="cyber-svg-icon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
 const CYBER_SVG_VOL_HIGH = '<svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
@@ -3105,7 +3150,7 @@ function formatAudioTime(secs) {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-// 渲染 10 首曲目抽屉列表 (单次构建 DOM + 极速状态切换，杜绝点击瞬间重构 DOM 导致的事件吞没)
+// 渲染 10 首曲目抽屉列表 (单次构建 DOM + 轻量状态切换，杜绝点击瞬间重构 DOM 导致的事件吞没)
 function renderPlaylists() {
     if (!playlistsInitialized) {
         if (heroPlaylistDrawer) {
@@ -3781,7 +3826,7 @@ const ARCADE_GAMES = [
         title: '方块降落 02',
         englishTitle: 'Lahairo Falling Blocks',
         subtitle: '10×20 经典重力下落 · 暂存与硬降落',
-        tags: ['重力下落', '落点虚影', '极速暂存'],
+        tags: ['重力下落', '落点虚影', '暂存换块'],
         desc: '旋转、移动下落的方块，尽量填满整行。可以看落点、暂存一块，也可以一键落到底。',
         features: ['经典 7 种砖型', '落点投影虚影', '暂存换块机制', '阶梯加速重力'],
         path: 'games/01-拉海洛方块02/index.html',
@@ -3807,7 +3852,7 @@ const ARCADE_GAMES = [
         subtitle: '多球 CCD 物理碰撞 · 反弹轨迹预判',
         tags: ['物理碰撞', '预判轨迹', '残局加速'],
         desc: '瞄准后发射弹球，让它在砖块间反弹。数字表示还要击中几次，剩下几块时可以加速。',
-        features: ['连续碰撞 CCD', '双重反射瞄准线', '残局 3× 极速推进', '清脆 Web 音阶'],
+        features: ['连续碰撞 CCD', '双重反射瞄准线', '残局 3× 加速推进', '清脆 Web 音阶'],
         path: 'games/03-共鸣弹球/index.html',
         color: '#ffaa00',
         iconSvg: '<svg viewBox="0 0 24 24" class="cyber-svg-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M4 4 L9 9 M20 4 L15 9"/></svg>'
@@ -3816,7 +3861,7 @@ const ARCADE_GAMES = [
         id: 'flow-link',
         title: '点点引光',
         englishTitle: 'Flow Link',
-        subtitle: '流光管道同色连线 · 8 大必解关卡',
+        subtitle: '流光管道同色连线 · 8 道进阶关卡',
         tags: ['色彩连线', '全盘覆盖', '三星笔数评级'],
         desc: '连接颜色相同的端点，线与线不能交叉。试试用更少的笔画拿到三颗星。',
         features: ['8 大精选关卡', '全盘无死角覆盖', '连线笔数统计', '三星通关评级'],
@@ -3829,7 +3874,7 @@ const ARCADE_GAMES = [
         title: '溢彩画',
         englishTitle: 'Chroma Paint',
         subtitle: 'BFS 拓扑水墨同化 · 15 大进阶关卡',
-        tags: ['色彩浸染', 'BFS扩展', '15大必解关'],
+        tags: ['色彩浸染', 'BFS扩展', '15道关卡'],
         desc: '在限定步数内给相邻色块换色，让整张画变成同一种颜色。一共 15 关，灵感来自《鸣潮》的「溢彩画册」。',
         features: ['BFS 涟漪同化', '15 道关卡', '极简色彩盘控制', '单步撤销栈支持'],
         path: 'games/05-溢彩画/index.html',
@@ -3843,7 +3888,7 @@ const ARCADE_GAMES = [
         subtitle: '2.5D 切片精准对齐 · 连击彩虹琶音',
         tags: ['切片对齐', '连击琶音', '动量节奏'],
         desc: '算好时机落下积木，没对齐的部分会被切掉。连续对齐时，积木会变色，还会响起一串琶音。',
-        features: ['2.5D 几何切片', '完美对齐恢复机制', '彩虹色相连续渐变', '音阶连击琶音'],
+        features: ['2.5D 几何切片', '对齐回宽恢复机制', '彩虹色相连续渐变', '音阶连击琶音'],
         path: 'games/06-堆叠高塔/index.html',
         color: '#00d2ff',
         iconSvg: '<svg viewBox="0 0 24 24" class="cyber-svg-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="15" width="14" height="4"/><rect x="7" y="10" width="10" height="4"/><rect x="9" y="5" width="6" height="4"/></svg>'
@@ -3855,7 +3900,7 @@ const ARCADE_GAMES = [
         subtitle: '光学反射与棱镜分光 · 10 大乘霄山解谜',
         tags: ['激光折射', '棱镜分光', '10大乘霄关'],
         desc: '转动镜子，用棱镜分出光束，把光引到目标上。共有 10 道光路谜题。',
-        features: ['严格几何反射', '分光棱镜分离', '10 大数学唯一解', '激光充能特效'],
+        features: ['严格几何反射', '分光棱镜分离', '10 道光路谜题', '激光充能特效'],
         path: 'games/07-镜光引路/index.html',
         color: '#ffcc00',
         iconSvg: '<svg viewBox="0 0 24 24" class="cyber-svg-icon" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 2 21 22 21 12 3"/><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="2,2"/></svg>'

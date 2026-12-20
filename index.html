@@ -12,8 +12,8 @@
     <!-- Open Graph (微信、QQ、Discord、Telegram、微博分享预览卡片) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sherlockyzz.github.io/">
-    <meta property="og:title" content="SherlockYzz · 折木柯南的个人主页">
-    <meta property="og:description" content="我是折木柯南，在河南大学软件学院读书。这里放着我做的网页乐器、动画桌宠和一些小游戏，也有我喜欢的歌。">
+    <meta property="og:title" content="SherlockYzz · 折木柯南 | Software Engineering · Computer Graphics · ACGN">
+    <meta property="og:description" content="你好，我是 SherlockYzz（折木柯南），河南大学软件学院在读。关注人工智能应用、软件工程、Three.js / WebGL 三维交互与数字艺术创作，展示个人工程项目、技术栈与交互实验。">
     <meta property="og:image" content="https://sherlockyzz.github.io/avatar.png">
     <meta property="og:image:width" content="460">
     <meta property="og:image:height" content="460">
@@ -23,20 +23,23 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:url" content="https://sherlockyzz.github.io/">
-    <meta name="twitter:title" content="SherlockYzz · 折木柯南的个人主页">
-    <meta name="twitter:description" content="我是折木柯南，在河南大学软件学院读书。这里放着我做的网页乐器、动画桌宠和一些小游戏，也有我喜欢的歌。">
+    <meta name="twitter:title" content="SherlockYzz · 折木柯南 | Software Engineering · Computer Graphics · ACGN">
+    <meta name="twitter:description" content="河南大学软件学院在读，关注 AI 应用、软件工程、WebGL 三维交互、B 站 MAD 漫剪与 ACGN 文化。">
     <meta name="twitter:image" content="https://sherlockyzz.github.io/avatar.png">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
+    <link rel="preload" as="image" href="avatar.png" fetchpriority="high">
 
-    <title>SherlockYzz · 折木柯南的个人主页</title>
+    <title>SherlockYzz · 折木柯南 | Software Engineering · Graphics · ACGN</title>
+    <style>html,body{background:#080e26;color:#f1f5f9;margin:0}</style>
 
-    <link rel="stylesheet" href="assets/ultra-fx.css">
+    <link rel="stylesheet" href="assets/ultra-fx.css?v=v4">
 
-    <link rel="stylesheet" href="assets/layout.css?v=notes6">
+    <link rel="stylesheet" href="assets/layout.css?v=v4">
 
-    <link rel="stylesheet" href="assets/blue-hour.css?v=notes6">
-    <script defer src="assets/webgl-cosmos-engine.js?v=notes6"></script>
-    <script defer src="assets/home.js?v=notes6"></script>
+    <link rel="stylesheet" href="assets/blue-hour.css?v=v4">
+    <script defer src="assets/webgl-cosmos-engine.js?v=v4"></script>
+    <script defer src="assets/home.js?v=v4"></script>
 </head>
 <body>
 
@@ -271,17 +274,15 @@
                     <!-- 左侧：纯透个人信息展示 (完全无黑框背景！3D 樱花粒子全屏无死角流淌) -->
                     <div class="hero-left-info">
                         <div class="hero-tag-row" style="margin-bottom: 4px;">
-                            <div class="hero-tag">CODE, MUSIC &amp; ANIME</div>
+                            <div class="hero-tag">SOFTWARE ENGINEERING · COMPUTER GRAPHICS · ACGN</div>
                             <div class="anime-motto-tag">
                                 <svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-                                <span>放課後の音楽室</span>
+                                <span>星海観測 · 論理と想像</span>
                             </div>
                         </div>
 
                         <div class="profile-header-group">
                             <div class="profile-avatar-box">
-                                <!-- GitHub 真实头像，本地离线+线上双重保障 -->
-                                <!-- 个人真实头像：Base64 纯内联 0ms 瞬间直出，彻底根除 1~2 秒网络加载卡顿与空白 -->
                                 <img src="avatar.png" width="74" height="74" alt="SherlockYzz (折木柯南)" class="profile-avatar-img" fetchpriority="high" decoding="sync">
                                 <span class="avatar-status-dot" title="Online"></span>
                             </div>
@@ -290,23 +291,22 @@
                                     <span class="wordmark">SHERLOCK <em>YZZ</em></span><span class="cn-name">折木柯南</span>
                                 </h1>
                                 <div class="profile-role-line">
-                                    <span class="role-badge">学生 · B 站 UP 主</span>
-                                    <span class="role-subtext">河南大学软件学院在读 · 喜欢动画、音乐和推理</span>
+                                    <span class="role-badge">软件工程在读 · 开发者 · MAD 漫剪</span>
+                                    <span class="role-subtext">河南大学软件学院 · AI 应用 / WebGL 三维交互 / ACGN 与推理</span>
                                 </div>
                             </div>
                         </div>
 
                         <p class="hero-subtitle-clean">
-                            你好，我是折木柯南，今年 19 岁。平时喜欢剪 MAD、吹竹笛。最近在学 WebGL，试着把喜欢的乐器做进网页里。<br>
-                            <span style="display:inline-block; margin-top:4px; color:#ffffff; font-weight:700;">如果不赶时间，</span>
-                            <span style="color:var(--cyan); font-family:var(--font-mono); font-weight:600; letter-spacing:0.05em;">听完这首歌再走吧。</span>
+                            你好，我是 SherlockYzz（折木柯南），目前就读于河南大学软件学院。主要关注人工智能应用、软件工程、计算机图形学与 Web 三维交互，正在学习算法与数据结构、操作系统、计算机网络及机器学习相关知识。课余时间会进行个人项目开发、MAD 漫剪和数字艺术创作，也对动画、文学、推理与数学感兴趣。
+                            <span class="hero-quote-line">「我们生而眺望，自星海尽处回响。」<em class="hero-epigraph">El Psy Congroo.</em></span>
                         </p>
 
                         <!-- 终端打字机名言栏 -->
                         <div class="terminal-callout" id="hero-callout-bar" title="点击打开交互式命令终端 [按 ~]" style="max-width: 580px; margin: 4px 0 6px 0;">
                             <span class="terminal-callout-main">
                                 <span class="term-prompt">&gt;</span>
-                                <span class="term-text" id="typewriter-target">按 1 到 6 换个风景，按 ~ 打开终端。</span>
+                                <span class="term-text" id="typewriter-target">按 1–6 切换三维场景，拖动旋转 / 长按聚能，按 ~ 打开终端。</span>
                                 <span class="cursor-blink"></span>
                             </span>
                             <span class="term-kbd-hint">PRESS ~</span>
@@ -316,26 +316,26 @@
                         <div class="hero-badges" style="margin-bottom: 6px;">
                             <div class="badge-pill">
                                 <span class="badge-dot" style="background: var(--cyan); box-shadow:0 0 8px var(--cyan);"></span>
-                                <span>河南大学（HENU）本科在读</span>
+                                <span>河南大学 (HENU) 软件学院在读</span>
                             </div>
                             <div class="badge-pill">
                                 <span class="badge-dot" style="background: var(--violet); box-shadow:0 0 8px var(--violet);"></span>
-                                <span>C++ / JS / Python</span>
+                                <span>C / C++ · JS / TS · Python · Java</span>
                             </div>
                             <div class="badge-pill">
                                 <span class="badge-dot" style="background: var(--sakura); box-shadow:0 0 8px var(--sakura);"></span>
-                                <span>在学 Live2D 和 WebGL</span>
+                                <span>Three.js · WebGL · Live2D · Blender</span>
                             </div>
                             <div class="badge-pill">
                                 <span class="badge-dot" style="background: var(--green); box-shadow:0 0 8px var(--green);"></span>
-                                <span>MAD 剪辑 · AIGC 练习</span>
+                                <span>AI 智能体 · B 站 MAD 漫剪</span>
                             </div>
                         </div>
 
                         <!-- 交互动作按钮 -->
                         <div class="hero-actions" style="margin-top: 6px;">
                             <a href="#projects" class="btn-primary">
-                                <span>看看项目 / Featured Projects ↓</span>
+                                <span>浏览工程项目 / Featured Projects ↓</span>
                             </a>
                             <button class="btn-secondary" id="hero-terminal-btn">
                                 <span>控制台 [~]</span>
@@ -408,7 +408,7 @@
                                     <span class="vol-icon" id="hero-mute-icon" title="静音切换"><svg class="cyber-svg-icon icon-cyan" id="hero-vol-svg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
                                     <input type="range" class="vol-slider" id="hero-vol-slider" min="0" max="1" step="0.01" value="0.25">
                                 </div>
-                                <span class="capsule-hint"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg> 点一下，听首歌</span>
+                                <span class="capsule-hint"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg> 独立音轨 · 收藏歌单</span>
                             </div>
 
                             <div class="capsule-playlist-dropdown" id="hero-playlist-drawer"></div>
@@ -422,23 +422,23 @@
                     <div class="lyric-bar-label">✦ 摘录 · QUOTES</div>
                     <div class="lyric-marquee-viewport">
                         <div class="lyric-bar-track">
+                            <span class="lyric-marquee-item">我们生而眺望，自星海尽处回响。</span>
+                            <span class="lyric-marquee-sep">✦</span>
                             <span class="lyric-marquee-item">The game is on.</span>
                             <span class="lyric-marquee-sep">✦</span>
                             <span class="lyric-marquee-item">生命因为有限所以宝贵，因为有限所以才要不懈努力。</span>
                             <span class="lyric-marquee-sep">✦</span>
                             <span class="lyric-marquee-item">除去所有不可能的，剩下的即使再不可思议，也是真相。</span>
                             <span class="lyric-marquee-sep">✦</span>
-                            <span class="lyric-marquee-item">愿你今天听到一首喜欢的歌。</span>
+                            <span class="lyric-marquee-item">少年何妨梦摘星，敢挽桑弓射玉衡。</span>
                             <span class="lyric-marquee-sep">✦</span>
-                            <span class="lyric-marquee-item">El Psy Congroo！</span>
+                            <span class="lyric-marquee-item">アルゴリズムと二次元の美学。</span>
                             <span class="lyric-marquee-sep">✦</span>
-                            <span class="lyric-marquee-item">月亮出来了，灯也一盏盏亮了。</span>
+                            <span class="lyric-marquee-item">El Psy Congroo.</span>
                             <span class="lyric-marquee-sep">✦</span>
-                            <span class="lyric-marquee-item">音楽とアニメのある毎日。</span>
+                            <span class="lyric-marquee-item">我们生而眺望，自星海尽处回响。</span>
                             <span class="lyric-marquee-sep">✦</span>
                             <span class="lyric-marquee-item">The game is on.</span>
-                            <span class="lyric-marquee-sep">✦</span>
-                            <span class="lyric-marquee-item">生命因为有限所以宝贵，因为有限所以才要不懈努力。</span>
                         </div>
                     </div>
                 </div>
@@ -452,304 +452,411 @@
             <!-- ================= 第二部分：工程项目 · PROJECTS (核心系统与交互作品) ================= -->
             <section id="projects" style="padding-top: 40px;">
                 <div class="section-header">
-                    <div class="section-tag">02 // PROJECTS</div>
-                    <h2 class="section-title">项目 · Featured Projects</h2>
-                    <p class="section-desc">这里有我做的桌宠、乐器和小游戏，也有和同学一起整理的复习资料。可以挑一个感兴趣的试试。</p>
+                    <div class="section-tag">02 // CORE ENGINEERING WORKS</div>
+                    <h2 class="section-title">工程项目 · Featured Projects</h2>
+                    <p class="section-desc">按软件工程实践、AI 智能体与三维图形交互整理的代表项目，涵盖定位说明、核心架构与真实仓库入口。点击卡片内的「展开技术详情」可查看底层实现与工程难点拆解。</p>
                 </div>
 
                 <!-- 项目领域快速筛选胶囊栏 -->
                 <div class="project-filter-bar" role="group" aria-label="工程项目领域筛选">
                     <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">
                         <span>全部作品</span>
-                        <span class="filter-count">9</span>
+                        <span class="filter-count">10</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="ai" aria-pressed="false">
                         <span>AI 智能体</span>
                         <span class="filter-count">3</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="visual" aria-pressed="false">
-                        <span>3D &amp; 视觉</span>
-                        <span class="filter-count">4</span>
+                        <span>3D &amp; 图形交互</span>
+                        <span class="filter-count">5</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="oss" aria-pressed="false">
-                        <span>开源 &amp; 科研</span>
+                        <span>开源 &amp; 学术</span>
                         <span class="filter-count">2</span>
                     </button>
                 </div>
 
                 <div class="bento-grid" id="projects-bento-grid">
-                    <!-- 项目 1: AI 二次元桌宠 v8.1.0 (整排全宽旗舰卡片 Span 12) -->
-                    <article class="bento-card card-span-12 interactive-card" data-project-cat="ai">
+                    <!-- 项目 01: AI 二次元桌宠 v8.1.0 (旗舰全宽卡片 Span 12) -->
+                    <article class="bento-card card-span-12 interactive-card project-tier-flagship" data-project-cat="ai">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 3 2l6 3h6l6-3-1 6q6 13-8 13T4 8ZM8 12v2m8-2v2m-6 2 2 1 2-1"/></svg>PROJECT // 01 · DESKTOP PET</span>
-                                <span class="card-type-tag tag-sakura">v8.1.0 · MULTI-ENGINE RELEASE</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-float" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 3 2l6 3h6l6-3-1 6q6 13-8 13T4 8ZM8 12v2m8-2v2m-6 2 2 1 2-1"/></svg>PROJECT 01 · DESKTOP INTERACTION</span>
+                                <span class="card-type-tag tag-sakura">v8.1.0 · RELEASE</span>
                             </div>
-                            <h3 class="card-title">AI 二次元桌宠 · Anime Desktop Pet (v8.1.0)</h3>
+                            <h3 class="card-title">AI 二次元桌宠 · Anime Desktop Pet</h3>
+                            <p class="card-en-sub">Windows Multi-Engine Desktop Companion &amp; Local AI Workbench</p>
                             <p class="card-desc">
-                                在 Windows 桌面上与角色语音聊天、听歌、专注计时，或玩 10 款街机小游戏。内置 9 个角色和 133 段配音，支持自建角色、记录羁绊手账和中英文安装。
-                                <span class="implementation"><strong>技术实现</strong>Electron 负责透明窗口和像素级点击穿透，角色可选 Live2D、Three.js 加载的 VRM 模型或 73 帧精灵动画。工作台可接入 12 种云端或本地模型，支持流式对话和 17 种语言的代码沙箱。</span>
+                                基于 Electron 开发的 Windows 桌面交互应用，集成虚拟角色渲染、AI 流式对话、语音互动、桌面效率工具与休闲街机等功能。内置 9 位角色与 133 段原生语音，支持自定义角色导入导出、十阶羁绊手账、番茄专注计时、14 首内置音乐播放及 10 款独立 H5 小游戏。
+                                <span class="implementation"><strong>技术架构与实现</strong>同时集成 Live2D（Cubism 2/4）、Three.js VRM 三维模型与 73 帧（8×11）精灵表 16 向视线追踪三种渲染管线，结合透明置顶窗口与像素级点击穿透实现桌面无遮挡交互。AI 工作台提供 12 组云端及本地模型（Ollama / LM Studio）配置槽、流式输出与 17 种语言代码生成模板，并内置 JavaScript Web Worker 本地运行沙箱；配套上下文隔离、<code>safeStorage</code> 密钥存储与中英双语 NSIS 安装包。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开技术架构与难点拆解</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>三渲染管线统一抽象</strong>：将 Live2D 骨骼、Three.js VRM 与 73 帧精灵表封装为统一状态机（待机、拖拽奔跑、悬空扑腾、挥手、16 方向视线追踪），切换角色时不重建主窗口。</li>
+                                        <li><strong>像素级点击穿透</strong>：主进程与渲染进程协同采样鼠标处 Alpha 通道，仅在角色不透明像素上捕获事件，其余透明区域透传至底层 Windows 窗口。</li>
+                                        <li><strong>安全隔离与打包交付</strong>：启用 <code>contextIsolation</code>、preload 白名单 IPC 与 3 秒超时 JavaScript Worker 沙箱，通过 NSIS 脚本构建单文件 Windows 安装程序。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-metrics-strip">
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>Live2D + 3D VRM + 73f Sprite</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>9 Characters · 133 Voice Clips</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>12 LLMs · 17-Lang Code Sandbox</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>10 Arcade Games + BGM Box</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>Live2D + Three.js VRM + 73f 精灵表</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>9 位内置角色 · 133 段原生语音</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>12 组模型接入 · JS Worker 沙箱</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>10 款独立 H5 小游戏 · NSIS 安装包</span>
                             </div>
                             <div class="card-stack">
                                 <span class="stack-pill">Electron 28</span>
-                                <span class="stack-pill">Live2D Cubism 2/4/5</span>
+                                <span class="stack-pill">JavaScript</span>
+                                <span class="stack-pill">Live2D</span>
                                 <span class="stack-pill">Three.js VRM</span>
-                                <span class="stack-pill">Pixel-Level Passthrough</span>
-                                <span class="stack-pill">Multi-LLM Streaming</span>
-                                <span class="stack-pill">CN / EN NSIS Installer</span>
+                                <span class="stack-pill">LLM Streaming</span>
+                                <span class="stack-pill">NSIS</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <a href="https://github.com/SherlockYzz/anime-desktop-pet/releases/tag/v8.1.0" target="_blank" class="card-link">
-                                <span>RELEASE v8.1.0 &amp; SOURCE REPOSITORY</span>
-                                <span>→</span>
-                            </a>
+                            <div class="card-footer-links">
+                                <a href="https://github.com/SherlockYzz/anime-desktop-pet" target="_blank" rel="noopener noreferrer" class="card-link"><span>GitHub 仓库</span><span>↗</span></a>
+                                <a href="https://github.com/SherlockYzz/anime-desktop-pet/releases/tag/v8.1.0" target="_blank" rel="noopener noreferrer" class="card-meta-link">Release v8.1.0 ↗</a>
+                            </div>
                             <span class="card-meta-text">Desktop Application · v8.1.0</span>
                         </div>
                     </article>
 
-                    <!-- 项目 2: 穹音 3D 乐器工坊 V10.0 (中卡片 Span 6) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="visual">
+                    <!-- 项目 02: 天青泥火 v10.0.0 (核心大卡 Span 6) -->
+                    <article class="bento-card card-span-6 interactive-card project-tier-core" data-project-cat="visual">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0m12-3a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0M9 9l12-3"/></svg>PROJECT // 02 · 3D CONCERT</span>
-                                <span class="card-type-tag">V10.0 · 3D WORKSHOP</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-7 0c2 6-5 6-5 11q0 4 4 7h8q4-3 4-7c0-5-7-5-5-11M5 12q7 3 14 0M6 18h12"/></svg>PROJECT 02 · 3D HERITAGE SPACE</span>
+                                <span class="card-type-tag tag-amber">v10.0.0 · XERJ INDEXED</span>
                             </div>
-                            <h3 class="card-title">「穹音」3D 乐器演奏与 AI 扒谱工坊 (V10.0)</h3>
+                            <h3 class="card-title">天青泥火 · 华夏古瓷三维研学空间</h3>
+                            <p class="card-en-sub">Memories of Chinese Porcelain · Interactive 3D Web Study Space</p>
                             <p class="card-desc">
-                                在 6 座虚拟音乐厅里演奏 8 件乐器，或导入 MP3、WAV、FLAC 音频进行离线扒谱。可以切换简谱和五线谱，编排 2 至 8 声部合奏，导出横屏或竖屏视频。
-                                <span class="implementation"><strong>技术实现</strong>用 Blender 制作 PBR 模型，Three.js 渲染舞台，Web Audio 按音高与力度调度 264 份采样。支持本地 AI 转谱、YIN 音高检测、自动编曲和 PWA 离线演奏。</span>
+                                面向中国古代陶瓷文化展示与交互式研学的 Web 三维应用（收录于 XERJ Corpus Hub）。支持 15 件历代古瓷与特展青铜礼器的 360° 检视、双器同台对比、100× 釉面光学显微观察、X 光剖视、82° 底足款识查看，并提供互动拉坯、青花彩绘、开片/金缮实验、古琴伴赏、语音讲解与 5 部非遗影像。
+                                <span class="implementation"><strong>技术架构与实现</strong>使用 Blender 5.2 制作三维模型与 PBR 材质并结合 <code>EXT_texture_webp</code> 纹理压缩，通过 Three.js 与 WebGL 实现光照计算与视角控制。拉坯工坊基于 <code>CatmullRomCurve3</code> 与 <code>LatheGeometry</code> 实时重算坯体几何，配合 <code>Raycaster</code> 动态绘制青花贴图与 6 种釉色烧成模拟；接入离线语音包与 PWA 缓存，兼顾桌面端与移动端体验。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开技术架构与难点拆解</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>实时拉坯与手绘贴图</strong>：根据拖拽控制点实时重采样旋转体网格，并将射线拾取 UV 坐标映射至离屏 Canvas 纹理，支持 6 种传统釉色与 1300℃ 窑变表现。</li>
+                                        <li><strong>双器对比与显微观察</strong>：独立同步双场景相机与切面着色，叠加 Voronoi 冰裂开片纹理与 100× 局部光学放大镜视窗。</li>
+                                        <li><strong>资源体积与离线访问</strong>：采用 WebP 纹理贴图压缩模型体积，结合 Service Worker PWA 缓存静态资源与离线 MiMo TTS 语音讲解。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-metrics-strip">
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>8 件 PBR 乐器 · 6 座音乐厅</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>143 个音域锚点 · AI 音频扒谱</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>XERJ Corpus Hub 收录</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>15 件古瓷 · 100× 显微 · 实时拉坯</span>
                             </div>
                             <div class="card-stack">
-                                <span class="stack-pill">Three.js · Blender 5.2</span>
-                                <span class="stack-pill">Web Audio · 264 Samples</span>
-                                <span class="stack-pill">TF.js + ONNX AI</span>
-                                <span class="stack-pill">2–8 Ensemble · PWA</span>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://sherlockyzz.github.io/quyin-3d-workshop/" target="_blank" rel="noopener noreferrer" class="card-link">
-                                <span>LAUNCH 3D STAGE (V10.0)</span>
-                                <span>→</span>
-                            </a>
-                            <a href="https://github.com/SherlockYzz/quyin-3d-workshop" target="_blank" rel="noopener noreferrer" class="card-meta-text card-meta-link">GitHub ↗</a>
-                        </div>
-                    </article>
-
-                    <!-- 项目 3: 天青泥火 v10.0.0 (中卡片 Span 6) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="visual">
-                        <div>
-                            <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-7 0c2 6-5 6-5 11q0 4 4 7h8q4-3 4-7c0-5-7-5-5-11M5 12q7 3 14 0M6 18h12"/></svg>PROJECT // 03 · XERJ INDEXED</span>
-                                <span class="card-type-tag tag-amber">v10.0.0 · CORPUS HUB</span>
-                            </div>
-                            <h3 class="card-title">「天青泥火」华夏古瓷三维研学空间 (v10.0.0)</h3>
-                            <p class="card-desc">
-                                并排对比 15 件古瓷的器形和釉色，放大至 100 倍观察釉面细节。还可以在工坊拉坯、画青花，听古琴伴奏和语音讲解，观看 B 站非遗影像。
-                                <span class="implementation"><strong>技术实现</strong>用 Blender 5.2 制作 PBR 材质，Three.js 渲染器物并实时更新坯体形状。接入 MiMo 语音，支持移动端和 PWA 离线浏览。项目收录于 XERJ Corpus Hub。</span>
-                            </p>
-                            <div class="card-metrics-strip">
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>XERJ Corpus Hub Selected</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>3D 青花工坊 · 古琴伴赏</span>
-                            </div>
-                            <div class="card-stack">
-                                <span class="stack-pill">Three.js WebGL</span>
+                                <span class="stack-pill">Three.js</span>
+                                <span class="stack-pill">WebGL</span>
                                 <span class="stack-pill">Blender 5.2 PBR</span>
-                                <span class="stack-pill">100× Microscope</span>
-                                <span class="stack-pill">PWA · MiMo 3D</span>
+                                <span class="stack-pill">WebP</span>
+                                <span class="stack-pill">JavaScript</span>
+                                <span class="stack-pill">PWA</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <a href="https://sherlockyzz.github.io/Memories-of-Chinese-Porcelain-Web/" target="_blank" class="card-link">
-                                <span>EXPLORE 3D SPACE (v10.0.0)</span>
-                                <span>→</span>
-                            </a>
-                            <span class="card-meta-text">XERJ Selected Reference</span>
+                            <div class="card-footer-links">
+                                <a href="https://sherlockyzz.github.io/Memories-of-Chinese-Porcelain-Web/" target="_blank" rel="noopener noreferrer" class="card-link"><span>在线体验</span><span>↗</span></a>
+                                <a href="https://github.com/SherlockYzz/Memories-of-Chinese-Porcelain-Web" target="_blank" rel="noopener noreferrer" class="card-meta-link">GitHub ↗</a>
+                                <a href="https://hub.xerj.org/contributors/SherlockYzz" target="_blank" rel="noopener noreferrer" class="card-meta-link">XERJ ↗</a>
+                            </div>
+                            <span class="card-meta-text">Web 3D · v10.0.0</span>
                         </div>
                     </article>
 
-                    <!-- 项目 4: 赛博养Gemini · 伴生代理 v2.2.0 (中卡片 Span 6) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="ai">
+                    <!-- 项目 03: 穹音 QuYin V10.0 (核心大卡 Span 6) -->
+                    <article class="bento-card card-span-6 interactive-card project-tier-core" data-project-cat="visual">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3ZM12 7V4m-1.5-1.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M8 12v3m8-3v3"/></svg>PROJECT // 04 · MULTIMODAL AGENT</span>
-                                <span class="card-type-tag tag-violet">v2.2.0 · AUTONOMOUS AGENT</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 18a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0m12-3a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0M9 9l12-3"/></svg>PROJECT 03 · 3D AUDIO &amp; AI MIR</span>
+                                <span class="card-type-tag">V10.0 · WEB &amp; DESKTOP</span>
                             </div>
-                            <h3 class="card-title">Cyber-Hajimi · B 站助手「闪闪」 (v2.2.0)</h3>
+                            <h3 class="card-title">穹音 · QuYin 3D 乐器与 AI 扒谱工坊</h3>
+                            <p class="card-en-sub">3D Virtual Instrument Stage, Offline AI Transcription &amp; Ensemble Studio</p>
                             <p class="card-desc">
-                                部署后可在网页控制台安排 B 站任务，查看执行记录和额度。助手支持阅读专栏、给视频评分、查看直播、发布多图动态，并在早晚撰写手记。
-                                <span class="implementation"><strong>技术实现</strong>Python 通过 Antigravity Sidecar 连接 Gemini 4 Neon 会话，用 JSON Schema 约束工具调用参数，并通过 WBI 签名访问 B 站接口。</span>
+                                基于 Web 技术实现的三维虚拟乐器演奏、音频转谱与创作平台，同步提供 Windows MSI 与 macOS DMG 桌面离线安装包。内置 8 件 PBR 乐器与 6 座三维演奏场馆，支持 2–8 声部合奏、自动编曲、简谱/五线谱跟弹、卷帘校谱对比、音频导入扒谱及横竖屏 60fps 演奏视频导出。
+                                <span class="implementation"><strong>技术架构与实现</strong>使用 Blender 5.2 建模并通过 <code>KHR_draco_mesh_compression</code> 与 <code>EXT_texture_webp</code> 压缩（8 件乐器合计 1202.6 KB、6 座场馆 794.2 KB），采用零构建 ES Modules 与 PWA（299 项缓存）。Web Audio 按 143 个音域/打击锚点调度 264 份实录音频采样（含 <code>pp</code>/<code>ff</code> 力度层、释音共鸣与轮循采样）；AI 转谱结合浏览器端 TF.js Basic Pitch、ONNX Runtime Web（人声分离 / 哼唱转谱 / 乐谱识谱）与可选本地 Python 工作站，并提供 YIN 音高检测与 Web MIDI 接入。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开技术架构与难点拆解</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>音域锚点与采样分层</strong>：143 个音域/鼓件锚点与 264 份实录采样分属不同口径——同一锚点包含强弱力度分层、踏板/释音与多轮次采样，由 Web Audio 调度器动态插值音高与混音。</li>
+                                        <li><strong>端侧与本地双模推理</strong>：浏览器内可直接运行 TensorFlow.js（WebGL）与 ONNX Runtime Web（WebGPU/WASM），亦支持通过本地 Python ONNXRuntime 服务加速长音频与多轨人声分离。</li>
+                                        <li><strong>离线分发与零构建架构</strong>：32 个 ES 模块 + 3 个 Web Worker 配合 Go 轻量启动器封装为免 Python 环境的 Windows x64 MSI 与 macOS Universal DMG。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-metrics-strip">
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>Antigravity Sidecar · JSON Schema</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>Dynamic WBI · Multi-Modal Eval</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>8 件 PBR 乐器 · 6 座场馆 (Draco+WebP)</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>143 音域锚点 / 264 份实录采样</span>
                             </div>
                             <div class="card-stack">
-                                <span class="stack-pill">Google Antigravity</span>
-                                <span class="stack-pill">Python 3.10+</span>
-                                <span class="stack-pill">JSON Schema · WBI</span>
-                                <span class="stack-pill">MIT License</span>
+                                <span class="stack-pill">Three.js</span>
+                                <span class="stack-pill">Web Audio</span>
+                                <span class="stack-pill">Python</span>
+                                <span class="stack-pill">ONNX Runtime</span>
+                                <span class="stack-pill">TensorFlow.js</span>
+                                <span class="stack-pill">DSP · MIDI</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <a href="https://github.com/SherlockYzz/cyber-hajimi-bili" target="_blank" class="card-link">
-                                <span>VIEW SOURCE REPOSITORY</span>
-                                <span>→</span>
-                            </a>
-                            <span class="card-meta-text">Autonomous Agent · v2.2.0</span>
+                            <div class="card-footer-links">
+                                <a href="https://sherlockyzz.github.io/quyin-3d-workshop/" target="_blank" rel="noopener noreferrer" class="card-link"><span>在线工坊</span><span>↗</span></a>
+                                <a href="https://github.com/SherlockYzz/quyin-3d-workshop" target="_blank" rel="noopener noreferrer" class="card-meta-link">GitHub ↗</a>
+                                <a href="https://github.com/SherlockYzz/quyin-3d-workshop/releases" target="_blank" rel="noopener noreferrer" class="card-meta-link">桌面安装包 ↗</a>
+                            </div>
+                            <span class="card-meta-text">Web &amp; Desktop · V10.0</span>
                         </div>
                     </article>
 
-                    <!-- 项目 5: HENU 开源资料站 (中卡片 Span 6) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="oss">
+                    <!-- 项目 04: Cyber-Hajimi v2.2.0 (非对称重点卡 Span 7) -->
+                    <article class="bento-card card-span-7 interactive-card project-tier-core" data-project-cat="ai">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></svg>PROJECT // 05 · OPEN SOURCE</span>
-                                <span class="card-type-tag tag-violet">COMMUNITY INFRA</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-float" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3ZM12 7V4m-1.5-1.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M8 12v3m8-3v3"/></svg>PROJECT 04 · AI AGENT EXPERIMENT</span>
+                                <span class="card-type-tag tag-violet">v2.2.0 · SIDECAR AGENT</span>
                             </div>
-                            <h3 class="card-title">HENU 期末复习公开资料库共建</h3>
+                            <h3 class="card-title">Cyber-Hajimi · B 站 AI 智能体</h3>
+                            <p class="card-en-sub">Bilibili Scenario Agent &amp; Embedded Web Control Center</p>
                             <p class="card-desc">
-                                按课程查找河南大学的课件、复习笔记和思维导图，涵盖数据结构、C/C++、Web 编程和数字逻辑等科目。可通过 PR 补充资料或纠错。
-                                <span class="implementation"><strong>协作方式</strong>与同学分科维护资料，通过 GitHub Actions 更新 manifest.json 和课程目录并执行校验。合并前检查资料来源和个人信息。</span>
+                                基于 Google Antigravity 与 Gemini 的 B 站场景智能体实验项目，集成会话管理、结构化内容评估与任务调度能力。用户可通过嵌入式 Web 控制中心查看任务执行进度、角色状态、实时运行日志及模型额度，覆盖视频多维评估、专栏阅读、直播巡查、多图动态与早晚手记等场景。
+                                <span class="implementation"><strong>技术架构与实现</strong>利用 Antigravity Sidecar 将 Python 本地 Web 控制中心（<code>ThreadingHTTPServer</code> + REST 接口 + SSE 实时事件流）直接嵌入 IDE 侧边栏，并采用 JSON Schema 严格约束模型输出的结构化决策与评分格式；网络层封装动态 WBI 签名、指数退避重试、异常熔断与额度状态持久化机制。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开技术架构与难点拆解</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>结构化决策约束</strong>：通过 JSON Schema 定义视频三维评分、专栏摘要与互动回复的确定性字段结构，降低自由文本解析失败率。</li>
+                                        <li><strong>Sidecar 实时控制面</strong>：基于原生 Python 并发 HTTP 服务与 Server-Sent Events（SSE）向控制中心推送任务心跳、执行记录与配额变化。</li>
+                                        <li><strong>平台接口适配与容错</strong>：实现 B 站动态 WBI 参数签名、请求节流及分段错误记录，保证长周期定时任务的可观测性。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-metrics-strip">
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>HENU Campus Open Source</span>
-                                <span class="metric-chip"><span class="metric-chip-dot"></span>Manifest CI · Privacy Audit</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>Antigravity Sidecar · REST + SSE</span>
+                                <span class="metric-chip"><span class="metric-chip-dot"></span>JSON Schema 决策 · 动态 WBI 签名</span>
                             </div>
                             <div class="card-stack">
-                                <span class="stack-pill">CI/CD Automation</span>
+                                <span class="stack-pill">Python</span>
+                                <span class="stack-pill">Gemini</span>
+                                <span class="stack-pill">Antigravity</span>
+                                <span class="stack-pill">JSON Schema</span>
+                                <span class="stack-pill">Web Control Center</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-footer-links">
+                                <a href="https://github.com/SherlockYzz/cyber-hajimi-bili" target="_blank" rel="noopener noreferrer" class="card-link"><span>GitHub 仓库</span><span>↗</span></a>
+                            </div>
+                            <span class="card-meta-text">MIT License · v2.2.0</span>
+                        </div>
+                    </article>
+
+                    <!-- 项目 05: 河南大学期末复习资料库 (非对称配对卡 Span 5) -->
+                    <article class="bento-card card-span-5 interactive-card project-tier-core" data-project-cat="oss">
+                        <div>
+                            <div class="card-top">
+                                <span class="card-index"><svg class="proj-svg-icon anim-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></svg>PROJECT 05 · CAMPUS OPEN SOURCE</span>
+                                <span class="card-type-tag tag-violet">CO-MAINTAINED</span>
+                            </div>
+                            <h3 class="card-title">河南大学期末复习资料库</h3>
+                            <p class="card-en-sub">HENU Final Review · Collaborative Course Archive (Upstream: jry21223)</p>
+                            <p class="card-desc">
+                                由河大同学 <code>jry21223</code> 发起并由多位同学共同维护的校园公开复习仓库（现收录 47 门课程、519 份课件、笔记与思维导图，并同步部署至 <code>henukit.cn/library</code>），覆盖数据结构、C/C++、Web 开发、数字逻辑等科目。
+                                <span class="implementation"><strong>协作与个人贡献</strong>基于 Git 与 Pull Request 协作，通过结构化 <code>manifest.json</code> 维护资料索引，结合 Node.js 脚本与 GitHub Actions 自动完成目录更新、元数据校验及隐私合规检查。个人参与《数据结构》第 1–2 章原创复习笔记整理，以及《数字逻辑》课件收集与勘误提交。</span>
+                            </p>
+                            <details class="project-tech-details">
+                                <summary>展开协作流程与自动化校验说明</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>归属与协作</strong>：上游主仓库归属同学 <code>jry21223/HENU-Final-Review</code>，采用 Fork + PR 方式合入各学院同学贡献，保留完整提交溯源。</li>
+                                        <li><strong>自动化管线</strong>：仓库使用 <code>manifest.json</code> 统一登记课程分类与文件属性，CI 工作流在合入前自动校验命名规范、索引一致性及潜在隐私信息。</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <div class="card-stack">
+                                <span class="stack-pill">Git / PR</span>
+                                <span class="stack-pill">Manifest JSON</span>
+                                <span class="stack-pill">GitHub Actions</span>
                                 <span class="stack-pill">Node.js</span>
-                                <span class="stack-pill">Manifest Schema</span>
-                                <span class="stack-pill">Knowledge Graph</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <a href="https://github.com/SherlockYzz/HENU-Final-Review" target="_blank" rel="noopener noreferrer" class="card-link">
-                                <span>COMMUNITY REPO</span>
-                                <span>→</span>
-                            </a>
-                            <span class="card-meta-text">Collaborative Wiki</span>
+                            <div class="card-footer-links">
+                                <a href="https://github.com/jry21223/HENU-Final-Review" target="_blank" rel="noopener noreferrer" class="card-link"><span>上游主库</span><span>↗</span></a>
+                                <a href="https://henukit.cn/library" target="_blank" rel="noopener noreferrer" class="card-meta-link">在线资料站 ↗</a>
+                                <a href="https://github.com/SherlockYzz/HENU-Final-Review" target="_blank" rel="noopener noreferrer" class="card-meta-link">个人 Fork ↗</a>
+                            </div>
+                            <span class="card-meta-text">47 Courses · 519 Files</span>
                         </div>
                     </article>
 
-                    <!-- 项目 6: PVZ Clean Architecture 重构增强版 (中卡片 Span 6 · 私有项目) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="visual">
+                    <!-- 项目 06: PVZ Clean Architecture 重构增强版 (次级工程卡 Span 6 · 私有) -->
+                    <article class="bento-card card-span-6 interactive-card project-tier-compact" data-project-cat="visual">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8q4 0 5 5l1 6q0 4-3 2l-4-4H9l-4 4q-3 2-3-2l1-6q1-5 5-5ZM6 12h4m-2-2v4m8-1h.1m2-2h.1"/></svg>PROJECT // 06 · GAME ENGINE</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-float" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8q4 0 5 5l1 6q0 4-3 2l-4-4H9l-4 4q-3 2-3-2l1-6q1-5 5-5ZM6 12h4m-2-2v4m8-1h.1m2-2h.1"/></svg>PROJECT 06 · GAME ARCHITECTURE</span>
                                 <span class="card-type-tag tag-cyan">CLEAN ARCHITECTURE</span>
                             </div>
-                            <h3 class="card-title">Plants vs. Zombies · Clean Architecture 增强版</h3>
+                            <h3 class="card-title">Plants vs. Zombies · Clean Architecture 工程</h3>
+                            <p class="card-en-sub">Python / Pygame Layered Game Engine with Headless Rule Testing</p>
                             <p class="card-desc">
-                                提供 6 章共 51 关和无尽模式，可搭配 59 种植物应对 29 种僵尸，其中 10 种植物为新增或改编。
-                                <span class="implementation"><strong>技术实现</strong>使用 Python 3 和 Pygame 实现，按 Clean Architecture 分离界面与规则，用 JSON 配置关卡。90 项规则测试无需启动图形界面。</span>
+                                基于 Python 3 与 Pygame 重构扩展的塔防游戏工程，支持 6 大主题章节共 51 道关卡及无尽模式，包含多类新增与改编植物、僵尸行为机制及存档系统。
+                                <span class="implementation"><strong>技术架构与实现</strong>遵循 Clean Architecture 与依赖倒置原则（DIP），将核心战斗规则、实体状态机与 Pygame 渲染/输入层解耦；关卡波次、植物属性与僵尸数值全部采用 JSON 数据驱动配置，使得核心规则单元测试可在无图形界面环境下直接执行回归验证。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开分层设计与测试结构</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>四层职责隔离</strong>：领域模型（Domain）不依赖 Pygame，应用服务通过抽象端口驱动碰撞、投射物与冷却判定，界面适配器仅负责贴图绘制与事件转发。</li>
+                                        <li><strong>数据驱动扩展</strong>：新增关卡或角色无需修改主循环代码，通过校验 JSON 配置表即可热扩展，并由无头测试套件覆盖关键战斗规则。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-stack">
                                 <span class="stack-pill">Python 3 · Pygame</span>
                                 <span class="stack-pill">Clean Architecture</span>
-                                <span class="stack-pill">59 Plants · 51 Levels</span>
-                                <span class="stack-pill">90 Unit Tests</span>
+                                <span class="stack-pill">DIP · JSON Data-Driven</span>
+                                <span class="stack-pill">Headless Unit Tests</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <span class="card-link"><span>PRIVATE PROJECT</span></span>
-                            <span class="card-meta-text">Game Engineering · Private</span>
+                            <span class="card-private-badge">PRIVATE PROJECT</span>
+                            <span class="card-meta-text">6 Chapters · 51 Levels</span>
                         </div>
                     </article>
 
-                    <!-- 项目 7: 华夏岁时盛典 (中卡片 Span 6 · 私有归档) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="visual">
+                    <!-- 项目 07: 华夏岁时盛典 (次级工程卡 Span 6 · 私有归档) -->
+                    <article class="bento-card card-span-6 interactive-card project-tier-compact" data-project-cat="visual">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M9 4l3 3 3-3M4 9l3 3-3 3m16-6-3 3 3 3m-11 5 3-3 3 3"/></svg>PROJECT // 07 · CREATIVE CODE</span>
-                                <span class="card-type-tag tag-sakura">PIXEL ART &amp; AUDIO</span>
+                                <span class="card-index"><svg class="proj-svg-icon anim-spin-slow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M9 4l3 3 3-3M4 9l3 3-3 3m16-6-3 3 3 3m-11 5 3-3 3 3"/></svg>PROJECT 07 · CREATIVE COMPUTING</span>
+                                <span class="card-type-tag tag-sakura">PIXEL &amp; PARTICLES</span>
                             </div>
-                            <h3 class="card-title">华夏岁时盛典 · 像素画里的四个节日</h3>
+                            <h3 class="card-title">华夏岁时盛典 · 传统节庆像素与粒子作品</h3>
+                            <p class="card-en-sub">Four Chinese Festivals in C++17 Console Pixels &amp; Canvas 2D Dynamics</p>
                             <p class="card-desc">
-                                四组像素动画分别记录中秋追月、国庆烟花、除夕守岁和元宵灯会。可以观看天灯升空、焰火绽放，听与画面同步的声音。
-                                <span class="implementation"><strong>技术实现</strong>C++17 负责控制台像素绘制，网页版用 Canvas 2D 模拟粒子运动，用 Web Audio 合成音效。</span>
+                                围绕中秋追月、国庆烟花、除夕守岁与元宵灯会四个传统节庆创作的动态像素与视听交互作品集，支持观摩孔明灯浮升、多阶段烟花绽放与节庆背景声景同步演进。
+                                <span class="implementation"><strong>技术架构与实现</strong>原生版本采用 C++17 结合半块字符与 24-bit 终端真彩实现逐帧像素绘制；Web 版本使用 HTML5 Canvas 2D 构建含重力、空气阻力与尾迹衰减的粒子运动模型，并通过 Web Audio API 程序化合成爆竹、礼花升空及氛围音色。</span>
                             </p>
+                            <details class="project-tech-details">
+                                <summary>展开绘制与粒子动力学实现</summary>
+                                <div class="tech-details-body">
+                                    <ul>
+                                        <li><strong>像素与粒子建模</strong>：以二阶运动方程驱动天灯浮力扰动与礼花子母弹分层炸裂，利用离屏帧缓冲与透明渐变拖尾保持流畅帧率。</li>
+                                        <li><strong>程序化声画同步</strong>：根据粒子引爆时间戳触发噪声滤波与包络合成，在无外部音频文件依赖下实现节庆声效联动。</li>
+                                    </ul>
+                                </div>
+                            </details>
                             <div class="card-stack">
-                                <span class="stack-pill">C++17 · Canvas 2D</span>
+                                <span class="stack-pill">C++17</span>
+                                <span class="stack-pill">Canvas 2D Particles</span>
+                                <span class="stack-pill">Pixel Art</span>
                                 <span class="stack-pill">Web Audio API</span>
-                                <span class="stack-pill">Pixel Shaders</span>
-                                <span class="stack-pill">Particle Dynamics</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <span style="color: var(--text-dim); font-size:0.75rem;">PRIVATE ARCHIVE</span>
+                            <span class="card-private-badge">PRIVATE ARCHIVE</span>
                             <span class="card-meta-text">Creative Computing</span>
                         </div>
                     </article>
 
-                    <!-- 项目 8: 开封府政务与文旅私有化 (中卡片 Span 6 · 私有架构) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="ai">
+                    <!-- 项目 08: 开封府智慧景区 (紧凑卡 Span 4 · 私有协作) -->
+                    <article class="bento-card card-span-4 interactive-card project-tier-archive" data-project-cat="ai">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 2l10 7H2ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>PROJECT // 08 · ENTERPRISE AI</span>
-                                <span class="card-type-tag">SECURE ARCHITECTURE</span>
+                                <span class="card-index"><svg class="proj-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 2l10 7H2ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>PROJECT 08 · MINI-PROGRAM</span>
+                                <span class="card-type-tag">TEAM COLLAB</span>
                             </div>
-                            <h3 class="card-title">开封府智慧景区与私有化部署架构</h3>
+                            <h3 class="card-title">开封府智慧景区</h3>
+                            <p class="card-en-sub">WeChat Mini-Program &amp; Dify RAG Evaluation</p>
                             <p class="card-desc">
-                                游客可以在手绘地图上查找景点、规划最短游览路线、查看演出倒计时，沿途参与剧情推理。
-                                <span class="implementation"><strong>参与开发</strong>我参与了小程序地图和路线规划等模块的开发，并用 Dify 编排问答流程。知识库在本地部署，通过 RAG 检索景区资料，使用隔离沙箱和安全网关限制数据访问。</span>
+                                与同学协作完成的开封府景区原生微信小程序，提供手绘地图景点交互、本地路线规划、实景演出倒计时、剧情推理玩法及 Dify AI 导览问答接口。
+                                <span class="implementation"><strong>参与模块</strong>参与小程序地图与本地路线规划联调测试、项目技术文档整理，以及 Dify 云端与本地大模型/RAG 检索问答的对比评测与私有化部署方案调研。</span>
                             </p>
                             <div class="card-stack">
-                                <span class="stack-pill">Local LLM · Dify</span>
-                                <span class="stack-pill">RAG Vector Store</span>
-                                <span class="stack-pill">Mini-Program</span>
-                                <span class="stack-pill">Security Sandboxing</span>
+                                <span class="stack-pill">WeChat Mini-Program</span>
+                                <span class="stack-pill">Path Planning</span>
+                                <span class="stack-pill">Dify · RAG</span>
+                                <span class="stack-pill">Local LLM Eval</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <span style="color: var(--text-dim); font-size:0.75rem;">PRIVATE ARCHITECTURE</span>
-                            <span class="card-meta-text">Enterprise Grade</span>
+                            <span class="card-private-badge">TEAM PRIVATE</span>
+                            <span class="card-meta-text">Collaborative Project</span>
                         </div>
                     </article>
 
-                    <!-- 项目 9: 常微分方程核心考点解析 (中卡片 Span 6 · 私有归档) -->
-                    <article class="bento-card card-span-6 interactive-card" data-project-cat="oss">
+                    <!-- 项目 09: 常微分方程核心考点解析 (紧凑卡 Span 4 · 私有归档) -->
+                    <article class="bento-card card-span-4 interactive-card project-tier-archive" data-project-cat="oss">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20M3 17C9 17 8 6 12 6s3 11 9 11"/></svg>PROJECT // 09 · MATHEMATICS</span>
-                                <span class="card-type-tag tag-amber">ACADEMIC RESEARCH</span>
+                                <span class="card-index"><svg class="proj-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20M3 17C9 17 8 6 12 6s3 11 9 11"/></svg>PROJECT 09 · MATHEMATICS</span>
+                                <span class="card-type-tag tag-amber">STUDY NOTES</span>
                             </div>
                             <h3 class="card-title">常微分方程（ODE）复习笔记</h3>
+                            <p class="card-en-sub">Structured ODE Methodology with LaTeX &amp; Offline MathJax</p>
                             <p class="card-desc">
-                                按方程类型查找解法，用思路图判断何时适合变量分离、降阶或求特征根。笔记涵盖齐次方程、伯努利方程、算子法，以及解的存在性与唯一性证明。
-                                <span class="implementation"><strong>公式排版</strong>用 LaTeX 编写数学公式，随笔记提供 MathJax，断网时也能阅读推导过程。</span>
+                                面向高等数学与基础课程复习整理的常微分方程方法论笔记，按题型脉络梳理变量分离、齐次方程、伯努利方程、高阶线性降阶、特征根与算子法，以及解的存在唯一性定理推导。
+                                <span class="implementation"><strong>排版实现</strong>全部推导以 LaTeX 编写并集成离线 MathJax 渲染脚本，在无网络环境下亦可清晰查阅完整公式与解题决策树。</span>
                             </p>
                             <div class="card-stack">
-                                <span class="stack-pill">LaTeX · Offline MathJax</span>
-                                <span class="stack-pill">Differential Analysis</span>
-                                <span class="stack-pill">Operator Methodology</span>
-                                <span class="stack-pill">Mathematical Proofs</span>
+                                <span class="stack-pill">LaTeX</span>
+                                <span class="stack-pill">Offline MathJax</span>
+                                <span class="stack-pill">ODE Theory</span>
+                                <span class="stack-pill">Operator Method</span>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <span style="color: var(--text-dim); font-size:0.75rem;">PRIVATE ARCHIVE</span>
-                            <span class="card-meta-text">Mathematics &amp; Theory</span>
+                            <span class="card-private-badge">PRIVATE ARCHIVE</span>
+                            <span class="card-meta-text">Mathematics Notes</span>
                         </div>
                     </article>
 
-                    <!-- 项目 7 / 街机时刻: ARCADE TIME (大卡片 Span 12) -->
+                    <!-- 项目 10: 3D 交互个人主页 (紧凑卡 Span 4 · 公开在线) -->
+                    <article class="bento-card card-span-4 interactive-card project-tier-archive" data-project-cat="visual">
+                        <div>
+                            <div class="card-top">
+                                <span class="card-index"><svg class="proj-svg-icon anim-spin-slow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Zm0 0v20M21 7 3 17M3 7l18 10"/></svg>PROJECT 10 · INTERACTIVE WEB</span>
+                                <span class="card-type-tag tag-cyan">PORTFOLIO</span>
+                            </div>
+                            <h3 class="card-title">3D 交互个人主页</h3>
+                            <p class="card-en-sub">WebGL2 Shaders, OffscreenCanvas Worker &amp; Responsive Glass UI</p>
+                            <p class="card-desc">
+                                当前访问的交互式个人主页。支持六大三维与生成艺术场景实时切换、拖拽旋转、长按聚能与全屏检视，集成独立流式音乐盒、精灵表桌宠、命令终端与 10 款零依赖 H5 街机。
+                                <span class="implementation"><strong>技术实现</strong>按场景拆分 WebGL2 GLSL 着色器并运行于 OffscreenCanvas Worker，配合 Canvas 2D 参数环面结、Web Audio FFT 频谱、HTTP Range 寻址与响应式玻璃质感排版。</span>
+                            </p>
+                            <div class="card-stack">
+                                <span class="stack-pill">WebGL2 GLSL</span>
+                                <span class="stack-pill">OffscreenCanvas</span>
+                                <span class="stack-pill">Web Audio FFT</span>
+                                <span class="stack-pill">Responsive UI</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-footer-links">
+                                <a href="https://github.com/SherlockYzz/SherlockYzz.github.io" target="_blank" rel="noopener noreferrer" class="card-link"><span>GitHub 仓库</span><span>↗</span></a>
+                            </div>
+                            <span class="card-meta-text">sherlockyzz.github.io</span>
+                        </div>
+                    </article>
+
+                    <!-- 街机实验站: ARCADE TIME (全宽交互卡片 Span 12) -->
                     <article class="bento-card card-span-12 interactive-card arcade-bento-card" id="arcade-bento-card" data-project-cat="always">
                         <div class="arcade-card-inner">
                             <!-- 头部状态栏 -->
                             <div class="arcade-header">
                                 <div class="arcade-header-left">
                                     <span class="arcade-status-led"></span>
-                                    <span class="arcade-kicker">ARCADE TIME // 休息一下，玩局小游戏</span>
+                                    <span class="arcade-kicker">ARCADE LAB // 零依赖 Canvas 2D 微游戏实验站</span>
                                     <span class="arcade-tech-badge">CANVAS 2D × PROCEDURAL AUDIO</span>
                                 </div>
                                 <div class="arcade-header-right">
@@ -816,21 +923,21 @@
                 </div>
             </section>
 
-            <!-- ================= 第三部分：技术栈 · TECH STACK (纯粹务实、真实成长轨迹) ================= -->
+            <!-- ================= 第三部分：技术栈 · TECH STACK ================= -->
             <section id="tech-stack" class="tech-stack-section" style="padding-top: 40px;">
                 <div class="section-header">
-                    <div class="section-tag">03 // TOOLS &amp; LANGUAGES</div>
+                    <div class="section-tag">03 // TOOLS &amp; ENGINEERING STACK</div>
                     <h2 class="section-title">技术栈 · Tech Stack</h2>
-                    <p class="section-desc">我常用 C++ 做算法练习，用 JavaScript 写网页。下面也记了些刚接触的工具。</p>
+                    <p class="section-desc">围绕实际项目与课程学习整理的技术图谱，按掌握程度与使用场景分组，不虚构技能百分比。</p>
                 </div>
 
                 <div class="tech-stack-grid">
-                    <!-- 01 // 编程语言 · Programming Languages -->
+                    <!-- 01 // 编程语言与核心基础 -->
                     <div class="tech-stack-card" style="--card-accent: var(--cyan);">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">01 // LANGUAGES</span>
-                                <span class="tech-card-badge">FOUNDATION</span>
+                                <span class="tech-card-index">01 // LANGUAGES &amp; CS</span>
+                                <span class="tech-card-badge">CORE PRACTICE</span>
                             </div>
                             <h3 class="tech-card-title">
                                 <span class="title-icon"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 10 10 13 7 16"/><line x1="13" y1="16" x2="17" y2="16"/></svg></span>
@@ -838,130 +945,126 @@
                             </h3>
                             <div class="tech-list-group">
                                 <div class="tech-item-row">
-                                    <strong>C / C++</strong> 是我练数据结构和算法、准备竞赛时最常用的语言，也用来试写后端和小游戏。
+                                    <strong>C / C++</strong>：数据结构、算法竞赛与底层编程主力，也用于控制台图形与游戏逻辑实验。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>JavaScript</strong> 主要用来写网页交互，比如这页的星轨和音乐播放器。
+                                    <strong>JavaScript / TypeScript</strong>：主力前端与跨端开发语言，覆盖 WebGL 交互、Electron 桌面应用与 PWA 工程。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>Java</strong> 刚学过一些基础，正在练习用类和对象组织代码。
+                                    <strong>Python</strong>：用于 AI 智能体编排、本地 ONNX 推理服务、Pygame 工程及自动化数据处理脚本。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>Python</strong> 还在学，想用它写自动化脚本、处理数据，也做些 AI 方面的练习。
+                                    <strong>Java</strong>：系统学习面向对象设计与工程规范，逐步向服务端架构延伸。
                                 </div>
                             </div>
                         </div>
                         <div class="tech-pill-container">
-                            <span class="tech-mini-pill">C / C++ (数据结构/竞赛/游戏与后端)</span>
-                            <span class="tech-mini-pill">JavaScript (网页交互)</span>
-                            <span class="tech-mini-pill">Java (面向对象)</span>
-                            <span class="tech-mini-pill">Python (自动化/AI)</span>
+                            <span class="tech-mini-pill">C / C++</span>
+                            <span class="tech-mini-pill">JavaScript / TypeScript</span>
+                            <span class="tech-mini-pill">Python</span>
+                            <span class="tech-mini-pill">Java</span>
                         </div>
                     </div>
 
-                    <!-- 02 // 前后端开发 · Web Development Development -->
+                    <!-- 02 // Web、桌面应用与工程协作 -->
                     <div class="tech-stack-card" style="--card-accent: var(--violet);">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">02 // FULL-STACK</span>
+                                <span class="tech-card-index">02 // WEB &amp; DESKTOP</span>
                                 <span class="tech-card-badge">ENGINEERING</span>
                             </div>
                             <h3 class="tech-card-title">
                                 <span class="title-icon"><svg class="cyber-svg-icon icon-cyan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="4.5" y1="7" x2="19.5" y2="7"/><line x1="4.5" y1="17" x2="19.5" y2="17"/></svg></span>
-                                <span>前后端开发 · Web Development</span>
+                                <span>前后端、桌面端与工程工具</span>
                             </h3>
                             <div class="tech-list-group">
                                 <div class="tech-item-row">
-                                    <strong>前端</strong> 用 HTML、CSS 和原生 JavaScript 做页面和动画，也在用 Vue 写组件。
+                                    <strong>前端与小程序</strong>：熟练使用 HTML5、CSS3、原生 ES Modules、Vue 及 uni-app / 微信小程序开发。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>小程序</strong> 用过 uni-app，做过一些页面和交互。
+                                    <strong>桌面应用</strong>：基于 Electron 构建透明窗口、像素穿透、IPC 通信与 NSIS 双语安装程序。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>后端</strong> 在用 C++ 和 Java 练习写接口，也刚开始了解 Spring。
+                                    <strong>后端实践</strong>：使用 Node.js、Python HTTP/SSE 与基础 Spring 编写接口服务及状态管理。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>项目协作</strong> 接触过前后端联调、Git 版本管理和项目部署。
+                                    <strong>协作工具</strong>：日常使用 Git / Pull Request、GitHub Actions 自动化校验、PWA 缓存与 Linux 基础运维。
                                 </div>
                             </div>
                         </div>
                         <div class="tech-pill-container">
-                            <span class="tech-mini-pill">Vue</span>
-                            <span class="tech-mini-pill">HTML5 / CSS / 原生 JS</span>
-                            <span class="tech-mini-pill">uni-app 小程序</span>
-                            <span class="tech-mini-pill">C++ / Java 基础后端</span>
-                            <span class="tech-mini-pill">Spring 入门</span>
-                            <span class="tech-mini-pill">联调 &amp; 部署</span>
+                            <span class="tech-mini-pill">HTML5 / CSS3 · Vue</span>
+                            <span class="tech-mini-pill">uni-app · 小程序</span>
+                            <span class="tech-mini-pill">Electron · NSIS</span>
+                            <span class="tech-mini-pill">Node.js · Spring</span>
+                            <span class="tech-mini-pill">Git · GitHub Actions</span>
+                            <span class="tech-mini-pill">PWA</span>
                         </div>
                     </div>
 
-                    <!-- 03 // AI 辅助开发与 Agent 工程 · AI-Assisted Development -->
+                    <!-- 03 // AI 智能体、推理与辅助工程 -->
                     <div class="tech-stack-card" style="--card-accent: #10b981;">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">03 // AI &amp; AGENT</span>
-                                <span class="tech-card-badge">VIBE CODING</span>
+                                <span class="tech-card-index">03 // AI &amp; INFERENCE</span>
+                                <span class="tech-card-badge">APPLIED AI</span>
                             </div>
                             <h3 class="tech-card-title">
                                 <span class="title-icon"><svg class="cyber-svg-icon icon-green" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><line x1="9" y1="17" x2="15" y2="17"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="12" cy="3" r="1"/><line x1="2" y1="13" x2="4" y2="13"/><line x1="20" y1="13" x2="22" y2="13"/></svg></span>
-                                <span>AI 辅助开发与 Agent 工程</span>
+                                <span>AI 智能体、端侧推理与工程协同</span>
                             </h3>
                             <div class="tech-list-group">
                                 <div class="tech-item-row">
-                                    <strong>编程工具</strong> 平时用 Antigravity、Codex、Claude 和 DSH 辅助写代码、查报错。
+                                    <strong>智能体与编排</strong>：实践基于 Antigravity、Gemini 与 Dify 的任务调度、JSON Schema 结构化决策及 RAG 检索评测。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>写代码时</strong> 会先把想做的功能拆成几步。对于 AI 写出的代码，我会先读一遍，再动手调试。
+                                    <strong>端侧模型推理</strong>：在 Web 端集成 TensorFlow.js 与 ONNX Runtime（WebGPU/WASM 及 Python 本地服务），实现离线音频转谱与识谱。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>提示词与上下文</strong> 正在试着把问题、相关代码和预期结果交代清楚，尤其是涉及好几个文件的时候。
+                                    <strong>AI 协同开发</strong>：在多文件工程中结合任务拆解、上下文约束、代码审查与自动化测试闭环，提升迭代质量。
                                 </div>
                             </div>
                         </div>
                         <div class="tech-pill-container">
-                            <span class="tech-mini-pill">Antigravity</span>
-                            <span class="tech-mini-pill">Codex</span>
-                            <span class="tech-mini-pill">Claude</span>
-                            <span class="tech-mini-pill">DSH</span>
-                            <span class="tech-mini-pill">Vibe Coding 流程</span>
-                            <span class="tech-mini-pill">提示词工程</span>
-                            <span class="tech-mini-pill">协同排错</span>
+                            <span class="tech-mini-pill">AI Agent</span>
+                            <span class="tech-mini-pill">RAG · Dify</span>
+                            <span class="tech-mini-pill">JSON Schema</span>
+                            <span class="tech-mini-pill">ONNX Runtime</span>
+                            <span class="tech-mini-pill">TensorFlow.js</span>
+                            <span class="tech-mini-pill">Antigravity · Claude · Codex</span>
                         </div>
                     </div>
 
-                    <!-- 04 // AIGC 与数字内容创作 · Generative AI & Digital Creation -->
+                    <!-- 04 // 三维图形、音视频与数字艺术创作 -->
                     <div class="tech-stack-card" style="--card-accent: var(--sakura);">
                         <div>
                             <div class="tech-card-header">
-                                <span class="tech-card-index">04 // AIGC &amp; CREATIVE</span>
-                                <span class="tech-card-badge">MEDIA ART</span>
+                                <span class="tech-card-index">04 // 3D GRAPHICS &amp; MEDIA</span>
+                                <span class="tech-card-badge">VISUAL &amp; AUDIO</span>
                             </div>
                             <h3 class="tech-card-title">
                                 <span class="title-icon"><svg class="cyber-svg-icon icon-sakura" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.4-.4-.8-.4-1.4 0-1.1.9-2 2-2h2.3c3.9 0 7-3.1 7-7 0-5-4.5-9-10-9z"/></svg></span>
-                                <span>AIGC 与数字内容创作 · Creation</span>
+                                <span>图形三维、音视频与 AIGC 创作</span>
                             </h3>
                             <div class="tech-list-group">
                                 <div class="tech-item-row">
-                                    <strong>动画剪辑</strong> 用 Premiere Pro 和 After Effects 剪 MAD、做特效，剪好的视频会发在 B 站。
+                                    <strong>三维与图形学</strong>：使用 Three.js、WebGL / GLSL 着色器与 Blender PBR（Draco + WebP）构建交互舞台与角色渲染。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>动画制作</strong> 在试用 Seedance 和 Omni，看看哪些镜头可以用 AI 辅助完成。
+                                    <strong>角色与音频工程</strong>：实践 Live2D Cubism、VRM、精灵表序列帧及 Web Audio API 采样调度与频谱分析。
                                 </div>
                                 <div class="tech-item-row">
-                                    <strong>本地绘图</strong> 用过 ComfyUI 和 Stable Diffusion WebUI，正在学 ControlNet、LoRA 和节点编排。
-                                </div>
-                                <div class="tech-item-row">
-                                    <strong>角色动画</strong> 练习画游戏精灵、切分序列帧，也在学着用 Live2D Cubism 拆分模型、绑定动作和制作表情。
+                                    <strong>视听与 AIGC</strong>：使用 Premiere Pro、After Effects 剪辑 B 站 MAD 作品，并探索 ComfyUI、ControlNet / LoRA 节点工作流。
                                 </div>
                             </div>
                         </div>
                         <div class="tech-pill-container">
-                            <span class="tech-mini-pill">PR / AE 视频剪辑</span>
-                            <span class="tech-mini-pill">AI 动漫工作流</span>
-                            <span class="tech-mini-pill">ComfyUI / SD 本地生图</span>
-                            <span class="tech-mini-pill">游戏精灵逐帧制作</span>
-                            <span class="tech-mini-pill">Live2D 建模与动作绑定</span>
-                            <span class="tech-mini-pill">游戏与交互资产</span>
+                            <span class="tech-mini-pill">Three.js · WebGL / GLSL</span>
+                            <span class="tech-mini-pill">Blender 5.2 PBR</span>
+                            <span class="tech-mini-pill">Live2D · VRM</span>
+                            <span class="tech-mini-pill">Web Audio API</span>
+                            <span class="tech-mini-pill">PR / AE · MAD</span>
+                            <span class="tech-mini-pill">ComfyUI · LoRA</span>
                         </div>
                     </div>
                 </div>
@@ -970,87 +1073,87 @@
             <!-- ================= 第四部分：正在探索 · EXPLORING ================= -->
             <section id="exploring" style="padding-top: 50px;">
                 <div class="section-header">
-                    <div class="section-tag">04 // FUTURE PATHWAYS &amp; EXPLORATION</div>
-                    <h2 class="section-title">正在探索 · Exploring</h2>
-                    <p class="section-desc">最近在学的几件事。有些已经写成了小项目，有些还停在笔记里。</p>
+                    <div class="section-tag">04 // CURRENTLY LEARNING &amp; EXPLORATION</div>
+                    <h2 class="section-title">当前学习与探索 · Exploring</h2>
+                    <p class="section-desc">兼顾计算机专业底层课程与前沿应用方向，把理论推导、开源协作与三维交互结合到持续演进的个人实践中。</p>
                 </div>
 
                 <div class="bento-grid">
-                    <!-- 方向 01: 人工智能与 AIGC -->
+                    <!-- 方向 01: 计算机专业基础与软件工程 -->
                     <article class="bento-card card-span-6 interactive-card" style="border-top: 2px solid var(--cyan);">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6q3-5 6 0l6 12q3 5 6 0M5 13l14-2"/></svg>PATHWAY // 01 · AIGC &amp; MODELS</span>
-                                <span class="card-type-tag">ARTIFICIAL INTELLIGENCE</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v7q0 6 6 6h9M12 6l5-4 5 4m-5-4v12q0 3-4 3H8M6 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>PATHWAY 01 · CS FOUNDATIONS</span>
+                                <span class="card-type-tag">CORE CURRICULUM</span>
                             </div>
-                            <h3 class="card-title">人工智能与 AIGC · AI &amp; Generative Pipelines</h3>
+                            <h3 class="card-title">算法、系统基础与软件工程</h3>
                             <p class="card-desc">
-                                用开源模型做图和动画时，我常常想知道，改了几个词，为什么画面就变了？最近在学扩散模型和注意力机制，试着把书里的解释和自己生成的画面对照起来。
+                                系统学习算法与数据结构、操作系统、计算机网络及数学分析基础，在日常编码中落实分层解耦、自动化校验与可复现测试，逐步打牢从原型走向长期可维护工程的能力。
                             </p>
                             <div class="card-stack">
-                                <span class="stack-pill">生成式 AI</span>
-                                <span class="stack-pill">开源模型探索</span>
-                                <span class="stack-pill">扩散模型与注意力机制</span>
-                                <span class="stack-pill">AIGC 实践</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 方向 02: 项目实践与开源生态 -->
-                    <article class="bento-card card-span-6 interactive-card" style="border-top: 2px solid var(--violet);">
-                        <div>
-                            <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v7q0 6 6 6h9M12 6l5-4 5 4m-5-4v12q0 3-4 3H8M6 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>PATHWAY // 02 · OPEN SOURCE</span>
-                                <span class="card-type-tag tag-violet">ENGINEERING</span>
-                            </div>
-                            <h3 class="card-title">项目与开源 · Open Source</h3>
-                            <p class="card-desc">
-                                从自己用得上的小功能开始，先做个能试的版本，再慢慢改。和同学一起维护复习资料库，也让我有机会练习怎么提交修改、读别人的代码和说明一个问题。
-                            </p>
-                            <div class="card-stack">
-                                <span class="stack-pill">原型制作</span>
+                                <span class="stack-pill">算法与数据结构</span>
+                                <span class="stack-pill">操作系统 · 计算机网络</span>
+                                <span class="stack-pill">分层架构与测试</span>
                                 <span class="stack-pill">开源协作</span>
-                                <span class="stack-pill">代码规范与调试</span>
-                                <span class="stack-pill">项目维护</span>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 方向 03: 算法与科研入门 -->
+                    <!-- 方向 02: 机器学习、多模态与生成式 AI -->
                     <article class="bento-card card-span-6 interactive-card" style="border-top: 2px solid #10b981;">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10h3l1-3 2 6 1-3h2"/></svg>PATHWAY // 03 · RESEARCH</span>
-                                <span class="card-type-tag" style="color:var(--green); border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08);">MULTIMODAL AI</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10h3l1-3 2 6 1-3h2"/></svg>PATHWAY 02 · AI &amp; MULTIMODAL</span>
+                                <span class="card-type-tag" style="color:var(--green); border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08);">MACHINE LEARNING</span>
                             </div>
-                            <h3 class="card-title">算法与科研入门 · Multimodal &amp; Foundations</h3>
+                            <h3 class="card-title">机器学习基础与多模态理解</h3>
                             <p class="card-desc">
-                                我刚开始读多模态方向的论文，尤其好奇模型怎么把一句话和画面里的细节对应起来。也在尝试复现经典模型，遇到看不懂的推导，就回头补机器学习和深度学习的数学基础。
+                                结合线性代数、概率论与微积分夯实机器学习与深度学习基础，研读多模态、扩散模型与注意力机制相关文献，并对照本地生图与音频识别实践验证理论直觉。
                             </p>
                             <div class="card-stack">
-                                <span class="stack-pill">图像与语言</span>
-                                <span class="stack-pill">机器学习基础</span>
-                                <span class="stack-pill">深度学习理论</span>
-                                <span class="stack-pill">论文阅读</span>
+                                <span class="stack-pill">机器学习数学基础</span>
+                                <span class="stack-pill">扩散模型与注意力机制</span>
+                                <span class="stack-pill">视觉-语言多模态</span>
+                                <span class="stack-pill">论文研读</span>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 方向 04: 多模态软件开发、游戏制作与 AI 漫剧 -->
+                    <!-- 方向 03: 计算机图形学与 Web 三维交互 -->
+                    <article class="bento-card card-span-6 interactive-card" style="border-top: 2px solid var(--violet);">
+                        <div>
+                            <div class="card-top">
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6q3-5 6 0l6 12q3 5 6 0M5 13l14-2"/></svg>PATHWAY 03 · COMPUTER GRAPHICS</span>
+                                <span class="card-type-tag tag-violet">WEBGL &amp; SHADERS</span>
+                            </div>
+                            <h3 class="card-title">计算机图形学与实时渲染</h3>
+                            <p class="card-desc">
+                                深入学习渲染管线、GLSL 片元着色器、参数曲线曲面、PBR 物理材质与模型压缩方案，探索如何在浏览器桌面端与移动端平衡视觉表现力、首屏速度与交互帧率。
+                            </p>
+                            <div class="card-stack">
+                                <span class="stack-pill">WebGL2 / GLSL</span>
+                                <span class="stack-pill">Three.js · PBR</span>
+                                <span class="stack-pill">参数几何与光照</span>
+                                <span class="stack-pill">渲染性能优化</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 方向 04: 智能体、独立游戏与数字创作 -->
                     <article class="bento-card card-span-6 interactive-card" style="border-top: 2px solid var(--sakura);">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 9h18M8 4 5 9m9-5-3 5m9-5-3 5m-7 3 5 2.5-5 2.5z"/></svg>PATHWAY // 04 · MULTIMODAL &amp; CREATIVE</span>
-                                <span class="card-type-tag tag-sakura">AI MANGA &amp; GAME DEV</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 9h18M8 4 5 9m9-5-3 5m9-5-3 5m-7 3 5 2.5-5 2.5z"/></svg>PATHWAY 04 · AGENTS &amp; CREATIVE TECH</span>
+                                <span class="card-type-tag tag-sakura">HCI &amp; MEDIA</span>
                             </div>
-                            <h3 class="card-title">多模态软件、游戏制作与 AI 漫剧 · Creative Tech</h3>
+                            <h3 class="card-title">AI 智能体、独立游戏与 AI 漫剧</h3>
                             <p class="card-desc">
-                                做漫剧时，我想试试怎样让同一个角色换了镜头还认得出来，怎样让动作和配乐对上拍子。也在学着做独立游戏，尝试把画面识别和语音交互用到同一个应用里。
+                                探索多模态智能体的可控决策与人机交互方式，同时在独立游戏与 AI 漫剧管线中实验跨镜头角色一致性、语音视觉联动及视听节奏控制。
                             </p>
                             <div class="card-stack">
-                                <span class="stack-pill">AI 漫剧管线探索</span>
-                                <span class="stack-pill">多模态软件开发</span>
-                                <span class="stack-pill">独立游戏制作</span>
+                                <span class="stack-pill">AI 智能体编排</span>
+                                <span class="stack-pill">AI 漫剧管线</span>
+                                <span class="stack-pill">独立游戏工程</span>
                                 <span class="stack-pill">人机交互 (HCI)</span>
                             </div>
                         </div>
@@ -1061,8 +1164,9 @@
             <!-- ================= 第五部分：关于我 · ABOUT ME ================= -->
             <section id="about" style="padding-top: 50px;">
                 <div class="section-header">
-                    <div class="section-tag">05 // INTERESTS, LIFE &amp; CONNECT</div>
+                    <div class="section-tag">05 // INTERESTS, CULTURE &amp; CONNECT</div>
                     <h2 class="section-title">关于我 · About Me</h2>
+                    <p class="section-desc">代码与算法之外，动画、推理文学、器乐演奏与日常运动构成了我观察世界和汲取灵感的方式。</p>
                 </div>
 
                 <!-- 兴趣与生活版图 Bento 卡片 -->
@@ -1071,55 +1175,75 @@
                     <article class="bento-card card-span-6 interactive-card">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v14H2ZM7 2l5 4 5-4M8 10l8 3-8 3z"/></svg>INTEREST // 01 · ANIME &amp; CULTURE</span>
-                                <span class="card-type-tag tag-sakura">ACGN</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v14H2ZM7 2l5 4 5-4M8 10l8 3-8 3z"/></svg>INTEREST 01 · ANIME &amp; CULTURE</span>
+                                <span class="card-type-tag tag-sakura">ACGN · 300+</span>
                             </div>
-                            <h3 class="card-title">动画与漫画 · ACGN</h3>
+                            <h3 class="card-title">动画与二次元 · ACGN</h3>
                             <p class="card-desc">
-                                我喜欢推理番，也喜欢京阿尼的日常戏。有时一集看完，记得最清楚的反倒是一个停顿，或是窗边的光。剪 MAD 时，我想把这几秒留久一点。
+                                累计看过 300 余部番剧，偏爱推理智斗、日常群像与京阿尼细腻的镜头语言。常回看《冰菓》《命运石之门》《辉夜大小姐想让我告白》《轻音少女》《葬送的芙莉莲》《游戏人生》《路人女主的养成方法》等作品；角色偏爱加藤惠、雪之下雪乃、千反田爱瑠、樱岛麻衣与牧濑红莉栖。
                             </p>
+                            <div class="card-stack">
+                                <span class="stack-pill">《冰菓》·《命运石之门》</span>
+                                <span class="stack-pill">京阿尼 · 推理智斗</span>
+                                <span class="stack-pill">Bangumi 追番记录</span>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 02 音乐 -->
+                    <!-- 02 诗词与推理 -->
                     <article class="bento-card card-span-6 interactive-card">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>INTEREST // 02 · MUSIC</span>
-                                <span class="card-type-tag tag-violet">INSTRUMENTS</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l8-2L22 7l-5-5L5 14zM5 14l5 5M14 5l5 5"/></svg>INTEREST 02 · LITERATURE &amp; LOGIC</span>
+                                <span class="card-type-tag tag-amber">POETRY &amp; DEDUCTION</span>
                             </div>
-                            <h3 class="card-title">音乐 · 竹笛演奏与小提琴</h3>
+                            <h3 class="card-title">古典诗词与本格推理</h3>
                             <p class="card-desc">
-                                平时吹<strong>竹笛</strong>，也在学<strong>小提琴</strong>。我喜欢听同一段旋律换一种乐器来演奏。竹笛换气的地方，换成琴弓，也许还能再拉长一点。
+                                喜欢古典诗词里「言有尽而意无穷」的克制余韵，也喜欢本格推理小说中的公平伏线与严密逻辑闭环。看到结局后翻回开篇、发现关键线索早已安静地埋在字里行间，那种结构上的契合感与写下清晰算法时的体会很像。
                             </p>
+                            <div class="card-stack">
+                                <span class="stack-pill">古典诗词</span>
+                                <span class="stack-pill">本格推理</span>
+                                <span class="stack-pill">逻辑与数学之美</span>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 03 健身与运动 -->
+                    <!-- 03 器乐与 MAD 漫剪 -->
                     <article class="bento-card card-span-6 interactive-card">
                         <div>
                             <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3a9 9 0 1 1-3 3l1-2ZM3 15 15 3M9 21 21 9"/></svg>INTEREST // 03 · SPORTS</span>
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>INTEREST 03 · INSTRUMENTS &amp; MAD</span>
+                                <span class="card-type-tag tag-violet">AUDIOVISUAL</span>
+                            </div>
+                            <h3 class="card-title">器乐演奏与 B 站 MAD 漫剪</h3>
+                            <p class="card-desc">
+                                平时会吹奏<strong>竹笛</strong>，也在学习<strong>小提琴</strong>，喜欢感受同一段旋律在不同发声机制下的音色层次。课余在 B 站以「折木柯南」更新动漫剪辑与视听合成，尝试用镜头节奏和声画配合留住作品里动人的几秒。
+                            </p>
+                            <div class="card-stack">
+                                <span class="stack-pill">竹笛 · 小提琴</span>
+                                <span class="stack-pill">Bilibili MAD 漫剪</span>
+                                <span class="stack-pill">视听节奏编排</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04 运动与生活 -->
+                    <article class="bento-card card-span-6 interactive-card">
+                        <div>
+                            <div class="card-top">
+                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3a9 9 0 1 1-3 3l1-2ZM3 15 15 3M9 21 21 9"/></svg>INTEREST 04 · SPORTS &amp; FOCUS</span>
                                 <span class="card-type-tag" style="color:#00f0ff; border-color:rgba(0,240,255,0.3); background:rgba(0,240,255,0.08);">FITNESS</span>
                             </div>
                             <h3 class="card-title">运动 · 乒乓球与游泳</h3>
                             <p class="card-desc">
-                                在电脑前坐久了，就想去打几局<strong>乒乓球</strong>，或者游两圈。打球要盯着对面的旋转，<strong>游泳</strong>时只管数自己的呼吸。
+                                在电脑前编写代码与调试图形渲染之余，习惯通过<strong>乒乓球</strong>和<strong>游泳</strong>调节节奏。球台前需要在高速回合里判断落点与旋转，泳池里则只需专注呼吸与划水，让紧绷的思绪慢慢松弛下来。
                             </p>
-                        </div>
-                    </article>
-
-                    <!-- 04 诗词与推理 -->
-                    <article class="bento-card card-span-6 interactive-card">
-                        <div>
-                            <div class="card-top">
-                                <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l8-2L22 7l-5-5L5 14zM5 14l5 5M14 5l5 5"/></svg>INTEREST // 04 · LITERATURE &amp; LOGIC</span>
-                                <span class="card-type-tag tag-amber">POETRY &amp; DEDUCTION</span>
+                            <div class="card-stack">
+                                <span class="stack-pill">乒乓球</span>
+                                <span class="stack-pill">游泳</span>
+                                <span class="stack-pill">专注与体能恢复</span>
                             </div>
-                            <h3 class="card-title">读诗和读推理小说</h3>
-                            <p class="card-desc">
-                                读诗，我喜欢一句话读完还有些意思留在后面。读本格推理，我最喜欢看到结局后翻回开头，发现那条线索其实一直都在。
-                            </p>
                         </div>
                     </article>
 
@@ -1128,11 +1252,11 @@
                         <div style="display:flex; flex-direction:column; gap:16px;">
                             <div class="card-top" style="margin-bottom:6px;">
                                 <span class="card-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM2 5l10 8L22 5"/></svg>CONNECT // SOCIAL &amp; COMMUNITY</span>
-                                <span class="card-type-tag">欢迎留言</span>
+                                <span class="card-type-tag">OPEN TO COLLAB</span>
                             </div>
-                            <h3 class="card-title" style="margin-bottom:4px;">来聊聊 · Get in Touch</h3>
+                            <h3 class="card-title" style="margin-bottom:4px;">深入交流 · Connect With Me</h3>
                             <p class="card-desc" style="margin-bottom:12px;">
-                                有想聊的项目、最近在追的番，或是一首想推荐的曲子，都欢迎来找我。
+                                无论关于软件工程、AI 智能体、Three.js / WebGL 图形开发，还是动画、推理与 MAD 创作，都欢迎通过以下渠道交流或提交 PR。
                             </p>
                             <div class="connect-badges-row">
                                 <div class="connect-badge-item" id="qq-copy-card" role="button" tabindex="0" data-copy="38524908" title="点击一键复制 QQ 号">
@@ -1196,7 +1320,9 @@
             <div>
                 <span style="color:#fff; font-weight:600;">SHERLOCK YZZ // 折木柯南</span>
                 <span style="margin: 0 10px;">·</span>
-                <span style="color:var(--sakura);">「谢谢你来，愿你今天听到一首喜欢的歌。」</span>
+                <span style="color:var(--sakura);">「我们生而眺望，自星海尽处回响。」</span>
+                <span style="margin: 0 8px; opacity:.5;">·</span>
+                <span style="color:var(--cyan); font-family:var(--font-mono); font-size:0.85em;">El Psy Congroo.</span>
             </div>
             <div class="footer-links">
                 <a href="https://github.com/SherlockYzz" target="_blank" class="footer-link">GitHub</a>
@@ -1223,8 +1349,8 @@
             <div class="terminal-body" id="term-body">
                 <div class="term-line-output cyan">================================================================</div>
                 <div class="term-line-output cyan">  SHERLOCK YZZ // AUTONOMOUS WORKSPACE HUD (HENU Software Engineering)</div>
-                <div class="term-line-output sakura">  [ANIME] Live2D Engine &amp; Cyber Assistant Active (Sync: 99.8%)</div>
-                <div class="term-line-output dim">  Type 'help' for commands. Try 'anime', 'sakura', 'waifu'. Press [ESC] to exit.</div>
+                <div class="term-line-output sakura">  [GRAPHICS] WebGL2 Per-Scene Shaders + OffscreenCanvas Worker + 3D Knot Engine</div>
+                <div class="term-line-output dim">  Type 'help' for commands. Try 'projects', 'skills', 'mode 2', 'sakura'. Press [ESC] to exit.</div>
                 <div class="term-line-output cyan">================================================================</div>
             </div>
             <div class="terminal-input-row">
@@ -1239,7 +1365,7 @@
     <!-- ================= 赛博机甲微游戏全屏沉浸视窗 (Arcade Game Modal) ================= -->
     <div class="arcade-modal-backdrop" id="arcade-modal-backdrop" style="display: none;">
         <div class="arcade-modal-container" id="arcade-modal-container">
-            <!-- 极致压缩的超窄机甲 HUD 控制条 (仅 38px 高度，保证 98%+ 超大屏幕空间给游戏) -->
+            <!-- 紧凑型机甲 HUD 控制条 (38px 高度，为游戏画面保留宽阔视口) -->
             <div class="arcade-modal-hud">
                 <div class="arcade-hud-left">
                     <span class="arcade-hud-led"></span>
